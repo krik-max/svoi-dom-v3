@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свой Дом — строительство домов в Твери и Подмосковье</title>
+<meta name="description" content="Строим частные дома в Твери и Московской области. Газоблок D500, свои бригады, смета зафиксирована в договоре. 158 домов за 10 лет.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17191D;--s1:#1E2126;--s2:#262A30;--s3:#2F343B;
+  --cream:#F5F3EE;
+  --tx:rgba(245,243,238,.93);--tx2:rgba(245,243,238,.55);--tx3:rgba(245,243,238,.34);
+  --line:rgba(245,243,238,.12);--line-soft:rgba(245,243,238,.07);
+  --red:#D13A20;--red-dk:#A62A14; /* чуть ярче на тёмном */
+  --d:cubic-bezier(.22,.61,.36,1);
+  --f-head:"Geologica",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,sans-serif;
+  --maxw:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:auto}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+
+/* живой фон (fallback под aurora-canvas) */
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 55% at 18% 12%,rgba(209,58,32,.14),transparent 60%),
+             radial-gradient(60% 50% at 88% 90%,rgba(209,58,32,.08),transparent 60%),var(--bg)}
+main,header,footer{position:relative;z-index:1}
+
+.kicker{font-family:var(--f-body);font-weight:600;font-size:12px;color:var(--red);letter-spacing:.09em;text-transform:uppercase}
+.lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--tx2);line-height:1.62}
+.logo-svg{height:28px;width:auto;display:block}
+
+/* glass helper */
+.glass{background:rgba(23,25,29,.46);backdrop-filter:blur(16px) saturate(165%) brightness(1.06);-webkit-backdrop-filter:blur(16px) saturate(165%) brightness(1.06);
+  border:1px solid rgba(245,243,238,.10);
+  box-shadow:inset 0 1px 0 rgba(245,243,238,.28),inset 0 0 22px rgba(245,243,238,.05),0 18px 44px rgba(0,0,0,.42)}
+html.cr .glass-refract{backdrop-filter:url(#lgfilter) blur(5px) saturate(165%) brightness(1.06)}
+
+/* NAV — плавающая стеклянная */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:padding .35s var(--d)}
+header.scr{padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:62px;padding:0 14px 0 24px;border-radius:999px}
+.nlinks{display:flex;align-items:center;gap:30px}
+.nlinks a{font-size:14.5px;font-weight:500;color:var(--tx2);transition:color .18s;position:relative}
+.nlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--red);transition:right .25s var(--d)}
+.nlinks a:hover{color:var(--tx)}.nlinks a:hover::after{right:0}
+.nbali{font-weight:600!important;color:var(--tx)!important}
+.nav-right{display:flex;align-items:center;gap:16px}
+.cta{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-body);font-weight:600;font-size:14.5px;cursor:pointer;border:none;transition:.2s var(--d);white-space:nowrap}
+.cta-red{background:var(--red);color:var(--cream);padding:12px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(209,58,32,.3)}
+.cta-red:hover{background:var(--red-dk)}
+.cta-line{color:var(--tx);padding:12px 2px;border-bottom:2px solid var(--tx)}
+.cta-line:hover{color:var(--red);border-color:var(--red)}
+.cta .ar{transition:transform .2s var(--d)}.cta:hover .ar{transform:translateX(4px)}
+.burger{display:none;background:none;border:1px solid var(--line);width:44px;height:40px;color:var(--tx);font-size:17px;cursor:pointer;border-radius:999px}
+
+/* HERO */
+.hero{padding-top:118px;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.hero-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 56px 56px max(40px,calc((100vw - var(--maxw))/2 + 40px))}
+.hero h1{font-family:var(--f-head);font-weight:600;font-size:clamp(44px,5.6vw,88px);line-height:.98;letter-spacing:-.025em;color:var(--cream)}
+.hero h1 .it{color:var(--red);font-weight:700}
+.hero .kicker{margin-bottom:24px}
+.hero .lead{margin-top:26px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
+.hero-cta .cta-red{padding:15px 26px;font-size:15.5px}
+.hero-meta{display:flex;gap:38px;margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.hero-meta .m .v{font-family:var(--f-head);font-weight:600;font-size:27px;line-height:1;color:var(--cream);letter-spacing:-.01em}
+.hero-meta .m .l{font-size:12.5px;color:var(--tx3);margin-top:8px;max-width:16ch}
+.hero-r{position:relative;overflow:hidden;background:var(--s1)}
+.hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,29,.5),transparent 24%)}
+/* стеклянная карточка-линза поверх фото */
+.glasscard{position:absolute;left:34px;bottom:34px;z-index:3;border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:20px}
+.glasscard .gc-v{font-family:var(--f-head);font-weight:600;font-size:30px;color:var(--cream);line-height:1;letter-spacing:-.01em}
+.glasscard .gc-l{font-size:12.5px;color:rgba(245,243,238,.7);margin-top:6px}
+.glasscard .gc-btn{width:46px;height:46px;border-radius:999px;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:19px;flex:0 0 auto;transition:.2s var(--d)}
+.glasscard:hover .gc-btn{transform:translateX(3px)}
+
+/* FACTS */
+.band{background:var(--s1);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.facts{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:0 64px;padding:54px 0}
+.bigstat .v{font-family:var(--f-head);font-weight:700;font-size:clamp(70px,9vw,120px);line-height:.84;color:var(--cream);letter-spacing:-.03em}
+.bigstat .l{font-size:13px;color:var(--tx2);margin-top:12px}
+.facts .run{font-size:15px;color:var(--tx2);line-height:1.75;max-width:30ch;border-left:1px solid var(--line);padding-left:32px}
+.facts .run b{color:var(--cream);font-weight:600}
+
+/* SECTIONS */
+.sec{padding:140px 0}.sec.tight{padding:96px 0}
+.sec-head{max-width:640px}
+.sec-head h2{font-family:var(--f-head);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.025em;margin-top:16px;color:var(--cream)}
+.sec-head .lead{margin-top:20px;max-width:52ch}
+
+/* PROCESS */
+.steps{margin-top:66px;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .st-txt{padding:46px 56px 46px 0;display:flex;flex-direction:column;justify-content:center}
+.step .st-nr{font-family:var(--f-head);font-weight:600;font-size:20px;color:var(--red);letter-spacing:.02em}
+.step h3{font-family:var(--f-head);font-weight:600;font-size:clamp(25px,3vw,36px);line-height:1.06;margin:14px 0;letter-spacing:-.02em;color:var(--cream)}
+.step p{font-size:15px;color:var(--tx2);max-width:40ch}
+.step .st-spec{margin-top:18px;font-size:13px;color:var(--tx3);font-weight:500}
+.step .st-img{position:relative;overflow:hidden;background:var(--s1);min-height:340px}
+.step .st-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step:nth-child(even) .st-txt{order:2;padding:46px 0 46px 56px}
+.step:nth-child(even) .st-img{order:1}
+
+/* PROJECTS */
+.pwrap{margin-top:62px;display:grid;grid-template-columns:7fr 5fr;gap:26px}
+.pcol{display:flex;flex-direction:column;gap:26px}
+.proj{display:block;position:relative}
+.proj .pimg{position:relative;overflow:hidden;background:var(--s1);border-radius:14px}
+.proj.feat .pimg{aspect-ratio:16/10}.proj.small .pimg{aspect-ratio:4/3}
+.proj .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--d)}
+.proj:hover .pimg img{transform:scale(1.04)}
+.proj .vlabel{position:absolute;top:12px;left:12px;border-radius:999px;color:rgba(245,243,238,.82);font-size:11px;font-weight:500;padding:6px 13px}
+.proj .pinfo{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:20px;padding:0 4px}
+.proj h3{font-family:var(--f-head);font-weight:600;font-size:clamp(23px,2.6vw,32px);line-height:1;letter-spacing:-.02em;color:var(--cream)}
+.proj .pmeta{font-size:13px;color:var(--tx3);margin-top:9px}
+.proj .pprice{text-align:right;flex:0 0 auto}
+.proj .pprice .v{font-family:var(--f-head);font-weight:600;font-size:21px;color:var(--cream);white-space:nowrap}
+.proj .pprice .t{font-size:12px;color:var(--tx3);margin-top:4px}
+.more{margin-top:44px}
+
+/* CREAM inverse */
+.cream{background:var(--cream);color:#17191D;position:relative;z-index:1}
+.cream .calc{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:104px 0}
+.cream .kicker{color:var(--red)}
+.cream h2{font-family:var(--f-head);font-weight:600;font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.025em;margin-top:16px;color:#17191D}
+.cream p{color:rgba(23,25,29,.64);margin-top:20px;max-width:40ch;font-size:16px}
+.cream .steps-min .smr{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(23,25,29,.14);font-size:15px;color:rgba(23,25,29,.78)}
+.cream .steps-min .smr:last-child{border-bottom:1px solid rgba(23,25,29,.14)}
+.cream .steps-min .n{font-family:var(--f-head);font-weight:600;color:var(--red);font-size:16px}
+.cream .cta-red{margin-top:34px;color:var(--cream)}
+
+/* REGIONS */
+.regs{margin-top:58px;display:grid;grid-template-columns:7fr 5fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.reg{background:var(--bg);padding:48px 44px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.reg .rk{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.reg h3{font-family:var(--f-head);font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.02;margin:14px 0 12px;letter-spacing:-.02em;color:var(--cream)}
+.reg p{color:var(--tx2);font-size:14.5px;max-width:42ch}
+
+/* FINAL */
+.final{padding:150px 0;position:relative}
+.final h2{font-family:var(--f-head);font-weight:600;font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.03em;max-width:16ch;color:var(--cream)}
+.final h2 .it{color:var(--red)}
+.final .lead{margin-top:24px;max-width:44ch}.final .cta-red{margin-top:36px;padding:15px 28px;font-size:16px}
+
+/* FOOTER */
+footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0 44px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}
+.foot .logo-svg{height:34px;margin-bottom:18px}
+.foot .fnote{color:var(--tx2);font-size:14px;max-width:34ch;line-height:1.6}
+.foot h4{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);margin-bottom:16px}
+.foot a,.foot p{display:block;color:var(--tx2);font-size:14.5px;margin-bottom:11px;transition:color .16s}
+.foot a:hover{color:var(--red)}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:52px;padding-top:24px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px}
+
+/* custom cursor */
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid rgba(245,243,238,.5);border-radius:999px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:difference}
+.cursor.grow{width:64px;height:64px;background:rgba(245,243,238,.12);border-color:transparent}
+@media (pointer:coarse){.cursor{display:none}}
+
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:200;background:rgba(23,25,29,.96);backdrop-filter:blur(14px);display:none;flex-direction:column;padding:28px 32px}
+.mmenu.on{display:flex}
+.mmenu .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
+.mmenu a{font-family:var(--f-head);font-weight:600;font-size:28px;color:var(--tx);padding:16px 0;border-bottom:1px solid var(--line-soft);letter-spacing:-.02em}
+.mmenu .cta-red{margin-top:30px;justify-content:center;padding:18px}
+
+@media(max-width:1060px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:150px 40px 48px;min-height:auto;justify-content:flex-end}
+  .hero-r{min-height:66svh}
+  .pwrap,.regs,.cream .calc,.step{grid-template-columns:1fr}
+  .step .st-txt,.step:nth-child(even) .st-txt{order:2;padding:34px 0}
+  .step .st-img{order:1}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .wrap{padding:0 20px}
+  .hero-l{padding:140px 20px 40px}
+  .nlinks,.nav-right .cta-red,.nav-right .nbali{display:none}
+  .burger{display:block}
+  .nav{padding:0 10px 0 18px}
+  .facts{grid-template-columns:1fr;gap:28px;padding:48px 0}
+  .facts .run{border-left:none;border-top:1px solid var(--line);padding:24px 0 0}
+  .sec{padding:88px 0}.final{padding:100px 0}.cream .calc{padding:76px 0}
+  .glasscard{left:16px;right:16px;bottom:16px}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#aurora{display:none}}
+</style>
+</head>
+<body>
+<!-- SVG фильтр преломления (Chromium) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgfilter" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.009" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<canvas id="aurora"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<header id="hdr">
+  <div class="wrap"><div class="nav glass">
+    <a href="#" aria-label="Свой Дом" data-mag>
+      <svg class="logo-svg" viewBox="0 0 1913.1 320.0" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#D13A20" stroke-width="11.31" stroke-linecap="round"><path d="M126.80 58.51L153.20 84.91M153.20 58.51L126.80 84.91"/><path d="M95.37 89.94L121.77 116.34M121.77 89.94L95.37 116.34"/><path d="M126.80 89.94L153.20 116.34M153.20 89.94L126.80 116.34"/><path d="M158.23 89.94L184.63 116.34M184.63 89.94L158.23 116.34"/><path d="M63.94 121.37L90.34 147.77M90.34 121.37L63.94 147.77"/><path d="M95.37 121.37L121.77 147.77M121.77 121.37L95.37 147.77"/><path d="M126.80 121.37L153.20 147.77M153.20 121.37L126.80 147.77"/><path d="M158.23 121.37L184.63 147.77M184.63 121.37L158.23 147.77"/><path d="M189.66 121.37L216.06 147.77M216.06 121.37L189.66 147.77"/><path d="M32.51 152.80L58.91 179.20M58.91 152.80L32.51 179.20"/><path d="M63.94 152.80L90.34 179.20M90.34 152.80L63.94 179.20"/><path d="M95.37 152.80L121.77 179.20M121.77 152.80L95.37 179.20"/><path d="M126.80 152.80L153.20 179.20M153.20 152.80L126.80 179.20"/><path d="M158.23 152.80L184.63 179.20M184.63 152.80L158.23 179.20"/><path d="M189.66 152.80L216.06 179.20M216.06 152.80L189.66 179.20"/><path d="M221.09 152.80L247.49 179.20M247.49 152.80L221.09 179.20"/><path d="M63.94 184.23L90.34 210.63M90.34 184.23L63.94 210.63"/><path d="M95.37 184.23L121.77 210.63M121.77 184.23L95.37 210.63"/><path d="M126.80 184.23L153.20 210.63M153.20 184.23L126.80 210.63"/><path d="M158.23 184.23L184.63 210.63M184.63 184.23L158.23 210.63"/><path d="M189.66 184.23L216.06 210.63M216.06 184.23L189.66 210.63"/><path d="M63.94 215.66L90.34 242.06M90.34 215.66L63.94 242.06"/><path d="M95.37 215.66L121.77 242.06M121.77 215.66L95.37 242.06"/><path d="M158.23 215.66L184.63 242.06M184.63 215.66L158.23 242.06"/><path d="M189.66 215.66L216.06 242.06M216.06 215.66L189.66 242.06"/><path d="M63.94 247.09L90.34 273.49M90.34 247.09L63.94 273.49"/><path d="M95.37 247.09L121.77 273.49M121.77 247.09L95.37 273.49"/><path d="M158.23 247.09L184.63 273.49M184.63 247.09L158.23 273.49"/><path d="M189.66 247.09L216.06 273.49M216.06 247.09L189.66 273.49"/></g><path fill="#F5F3EE" d="M294.85714285714283 176.0Q294.85714285714283 143.14285714285714 306.1428571428571 119.57142857142857Q317.42857142857144 96.0 337.8571428571429 83.85714285714286Q358.2857142857143 71.71428571428572 385.1428571428571 71.71428571428572Q401.42857142857144 71.71428571428572 418.0 81.14285714285717Q424.2857142857143 84.57142857142858 430.57142857142856 90.2857142857143Q435.42857142857144 82.85714285714286 440.57142857142856 78.57142857142858Q445.71428571428567 74.85714285714286 446.2857142857143 74.57142857142858H453.42857142857144V128.85714285714286H442.0Q438.2857142857143 115.14285714285714 430.8571428571429 104.0Q424.0 93.14285714285717 413.8571428571429 86.00000000000001Q403.7142857142857 78.85714285714286 390.57142857142856 78.85714285714286Q370.85714285714283 78.85714285714286 357.85714285714283 101.71428571428572Q344.85714285714283 124.57142857142858 344.85714285714283 176.0Q344.85714285714283 228.28571428571428 359.0 250.71428571428572Q373.1428571428571 273.14285714285717 397.7142857142857 273.14285714285717Q411.1428571428571 273.14285714285717 423.2857142857143 265.57142857142856Q435.42857142857144 258.0 443.0 245.42857142857144Q450.57142857142856 232.85714285714286 450.57142857142856 218.85714285714286H457.71428571428567Q457.71428571428567 235.14285714285714 449.0 249.28571428571428Q440.2857142857143 263.42857142857144 425.2857142857143 271.8571428571429Q410.2857142857143 280.2857142857143 392.0 280.2857142857143Q346.2857142857143 280.2857142857143 320.57142857142856 253.14285714285714Q294.85714285714283 226.0 294.85714285714283 176.0Z M481.99999999999994 271.7142857142857 499.1428571428571 267.42857142857144V84.57142857142858L481.99999999999994 80.2857142857143V76.0H559.1428571428571Q602.5714285714286 76.0 623.0 89.85714285714286Q643.4285714285713 103.71428571428572 643.4285714285713 126.0Q643.4285714285713 141.42857142857144 634.5714285714284 150.85714285714286Q625.7142857142857 160.28571428571428 612.0 164.85714285714286Q597.4285714285713 170.0 580.5714285714286 170.28571428571428V171.71428571428572Q601.4285714285713 172.57142857142858 616.8571428571428 178.0Q632.5714285714286 183.14285714285717 643.0 194.0Q653.4285714285713 204.85714285714286 653.4285714285713 221.71428571428572Q653.4285714285713 247.14285714285714 632.5714285714284 261.57142857142856Q611.7142857142857 276.0 564.8571428571428 276.0H481.99999999999994ZM559.1428571428571 167.42857142857144Q568.5714285714286 167.42857142857144 576.7142857142857 162.14285714285717Q584.8571428571428 156.85714285714286 589.8571428571428 147.28571428571428Q594.8571428571428 137.71428571428572 594.8571428571428 126.0Q594.8571428571428 113.42857142857144 589.8571428571428 103.71428571428572Q584.8571428571428 94.0 576.7142857142857 88.57142857142858Q568.5714285714286 83.14285714285717 559.1428571428571 83.14285714285717H546.2857142857142V167.42857142857144ZM564.8571428571428 268.85714285714283Q582.5714285714286 268.85714285714283 593.7142857142857 256.2857142857143Q604.8571428571428 243.71428571428572 604.8571428571428 221.71428571428572Q604.8571428571428 199.71428571428572 593.7142857142857 187.14285714285717Q582.5714285714286 174.57142857142858 564.8571428571428 174.57142857142858H546.2857142857142V268.85714285714283Z M674.8571428571429 176.0Q674.8571428571429 142.85714285714286 686.2857142857142 119.42857142857143Q697.7142857142857 96.0 718.7142857142857 83.85714285714286Q739.7142857142857 71.71428571428572 767.7142857142857 71.71428571428572Q795.7142857142857 71.71428571428572 816.7142857142857 83.85714285714286Q837.7142857142857 96.0 849.1428571428571 119.42857142857143Q860.5714285714286 142.85714285714286 860.5714285714286 176.0Q860.5714285714286 209.14285714285717 849.1428571428571 232.57142857142858Q837.7142857142857 256.0 816.7142857142857 268.1428571428571Q795.7142857142857 280.2857142857143 767.7142857142857 280.2857142857143Q739.7142857142857 280.2857142857143 718.7142857142857 268.1428571428571Q697.7142857142857 256.0 686.2857142857142 232.57142857142858Q674.8571428571429 209.14285714285717 674.8571428571429 176.0ZM810.5714285714286 176.0Q810.5714285714286 140.2857142857143 804.2857142857142 118.2857142857143Q798.0 96.2857142857143 788.4285714285714 86.85714285714288Q778.8571428571429 77.42857142857144 767.7142857142857 77.42857142857144Q756.5714285714286 77.42857142857144 747.0 86.85714285714288Q737.4285714285714 96.2857142857143 731.1428571428571 118.2857142857143Q724.8571428571429 140.2857142857143 724.8571428571429 176.0Q724.8571428571429 211.71428571428572 731.1428571428571 233.71428571428572Q737.4285714285714 255.71428571428572 747.0 265.1428571428571Q756.5714285714286 274.57142857142856 767.7142857142857 274.57142857142856Q778.8571428571429 274.57142857142856 788.4285714285714 265.1428571428571Q798.0 255.71428571428572 804.2857142857142 233.71428571428572Q810.5714285714286 211.71428571428572 810.5714285714286 176.0Z M942.0 31.714285714285722Q942.0 24.285714285714306 946.8571428571429 19.42857142857146Q951.7142857142858 14.571428571428612 959.1428571428571 14.571428571428612Q959.7142857142858 14.571428571428612 965.7142857142858 15.428571428571445L969.1428571428571 16.0V47.428571428571445Q969.4285714285714 47.428571428571445 973.2857142857142 48.857142857142875Q977.1428571428571 50.285714285714306 984.8571428571429 50.285714285714306Q992.5714285714286 50.285714285714306 996.4285714285714 48.857142857142875Q1000.2857142857143 47.428571428571445 1000.5714285714286 47.428571428571445V16.0L1004.0 15.428571428571445Q1010.0 14.571428571428612 1010.5714285714286 14.571428571428612Q1018.0 14.571428571428612 1022.8571428571429 19.42857142857146Q1027.7142857142858 24.285714285714306 1027.7142857142858 31.714285714285722Q1027.7142857142858 42.285714285714306 1017.2857142857143 49.14285714285715Q1006.8571428571429 56.0 984.8571428571429 56.0Q962.8571428571429 56.0 952.4285714285714 49.14285714285715Q942.0 42.285714285714306 942.0 31.714285714285722ZM887.7142857142858 276.0V271.7142857142857L904.8571428571429 267.42857142857144V84.57142857142858L887.7142857142858 80.2857142857143V76.0H969.1428571428571V80.2857142857143L952.0 84.57142857142858V228.85714285714286L1019.1428571428571 106.0V84.57142857142858L1002.0 80.2857142857143V76.0H1083.4285714285716V80.2857142857143L1066.2857142857142 84.57142857142858V267.42857142857144L1083.4285714285716 271.7142857142857V276.0H1002.0V271.7142857142857L1019.1428571428571 267.42857142857144V123.14285714285714L952.0 246.0V267.42857142857144L969.1428571428571 271.7142857142857V276.0Z M1174.857142857143 268.85714285714283H1197.7142857142858Q1204.5714285714287 263.7142857142857 1211.7142857142858 254.0Q1226.2857142857144 233.14285714285714 1227.7142857142858 204.57142857142856L1233.4285714285716 86.0L1213.4285714285716 80.2857142857143V76.0H1363.4285714285716V80.2857142857143L1346.2857142857142 84.57142857142858V268.85714285714283H1373.4285714285716V324.57142857142856H1364.857142857143Q1358.0 319.7142857142857 1352.5714285714287 312.0Q1340.5714285714287 295.42857142857144 1340.5714285714287 276.0H1207.7142857142858Q1207.7142857142858 295.14285714285717 1195.4285714285716 312.0Q1190.0 319.7142857142857 1183.4285714285716 324.57142857142856H1174.857142857143ZM1299.142857142857 268.85714285714283V83.14285714285717H1242.0L1236.2857142857144 204.57142857142856Q1234.857142857143 233.42857142857144 1221.142857142857 254.0Q1214.857142857143 263.42857142857144 1207.7142857142858 268.85714285714283Z"/><g fill="none" stroke="#D13A20" stroke-width="10.29" stroke-linecap="round"><path d="M1477.71 78.29L1501.71 102.29M1501.71 78.29L1477.71 102.29"/><path d="M1449.14 106.86L1473.14 130.86M1473.14 106.86L1449.14 130.86"/><path d="M1477.71 106.86L1501.71 130.86M1501.71 106.86L1477.71 130.86"/><path d="M1506.29 106.86L1530.29 130.86M1530.29 106.86L1506.29 130.86"/><path d="M1420.57 135.43L1444.57 159.43M1444.57 135.43L1420.57 159.43"/><path d="M1449.14 135.43L1473.14 159.43M1473.14 135.43L1449.14 159.43"/><path d="M1477.71 135.43L1501.71 159.43M1501.71 135.43L1477.71 159.43"/><path d="M1506.29 135.43L1530.29 159.43M1530.29 135.43L1506.29 159.43"/><path d="M1534.86 135.43L1558.86 159.43M1558.86 135.43L1534.86 159.43"/><path d="M1392.00 164.00L1416.00 188.00M1416.00 164.00L1392.00 188.00"/><path d="M1420.57 164.00L1444.57 188.00M1444.57 164.00L1420.57 188.00"/><path d="M1449.14 164.00L1473.14 188.00M1473.14 164.00L1449.14 188.00"/><path d="M1506.29 164.00L1530.29 188.00M1530.29 164.00L1506.29 188.00"/><path d="M1534.86 164.00L1558.86 188.00M1558.86 164.00L1534.86 188.00"/><path d="M1563.43 164.00L1587.43 188.00M1587.43 164.00L1563.43 188.00"/><path d="M1420.57 192.57L1444.57 216.57M1444.57 192.57L1420.57 216.57"/><path d="M1449.14 192.57L1473.14 216.57M1473.14 192.57L1449.14 216.57"/><path d="M1477.71 192.57L1501.71 216.57M1501.71 192.57L1477.71 216.57"/><path d="M1506.29 192.57L1530.29 216.57M1530.29 192.57L1506.29 216.57"/><path d="M1534.86 192.57L1558.86 216.57M1558.86 192.57L1534.86 216.57"/><path d="M1449.14 221.14L1473.14 245.14M1473.14 221.14L1449.14 245.14"/><path d="M1477.71 221.14L1501.71 245.14M1501.71 221.14L1477.71 245.14"/><path d="M1506.29 221.14L1530.29 245.14M1530.29 221.14L1506.29 245.14"/><path d="M1477.71 249.71L1501.71 273.71M1501.71 249.71L1477.71 273.71"/></g><path fill="#F5F3EE" d="M1641.7142857142858 111.71428571428572V263.14285714285717L1664.5714285714287 271.7142857142857V276.0H1610.2857142857144V271.7142857142857L1633.142857142857 263.14285714285717V84.57142857142858L1613.142857142857 80.2857142857143V76.0H1651.7142857142858Q1666.5714285714287 76.0 1675.2857142857142 82.14285714285715Q1684.0 88.2857142857143 1690.2857142857144 100.2857142857143L1752.5714285714287 219.42857142857144L1800.2857142857142 100.2857142857143Q1805.142857142857 87.71428571428572 1813.4285714285716 81.85714285714286Q1821.7142857142858 76.0 1838.857142857143 76.0H1868.857142857143V80.2857142857143L1851.7142857142858 84.57142857142858V267.42857142857144L1868.857142857143 271.7142857142857V276.0H1787.4285714285716V271.7142857142857L1804.5714285714287 267.42857142857144V111.71428571428572L1737.4285714285716 278.85714285714283H1728.857142857143Z"/></svg>
+    </a>
+    <nav class="nlinks">
+      <a href="#projects">Проекты</a>
+      <a href="#how">Как строим</a>
+      <a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a>
+      <a href="#regions">Контакты</a>
+      <a href="#bali" class="nbali">Бали</a>
+    </nav>
+    <div class="nav-right">
+      <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-mag>Рассчитать дом <span class="ar">→</span></a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
+  </div></div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <div class="mtop"><span style="font-family:var(--f-head);font-weight:600;font-size:22px;color:var(--cream)">Свой Дом</span><button class="burger" id="mclose" aria-label="Закрыть">✕</button></div>
+  <a href="#projects">Проекты</a>
+  <a href="#how">Как строим</a>
+  <a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a>
+  <a href="#regions">Контакты</a>
+  <a href="#bali">Бали</a>
+  <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red">Рассчитать свой дом →</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="kicker" data-anim>Частные дома · Тверь и область</div>
+    <h1 data-anim>Строим дом<br>в Твери за<br><span class="it">один сезон</span></h1>
+    <p class="lead" data-anim>Газоблок D500, свои 15&nbsp;бригад, смета зафиксирована в договоре до рубля. 158&nbsp;домов за 10&nbsp;лет — покажем любой на участке.</p>
+    <div class="hero-cta" data-anim>
+      <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
+      <a href="#projects" class="cta cta-line" data-mag>Смотреть проекты</a>
+    </div>
+    <div class="hero-meta" data-anim>
+      <div class="m"><div class="v">от 60</div><div class="l">дней до коробки под крышу</div></div>
+      <div class="m"><div class="v">5 лет</div><div class="l">гарантия на дом</div></div>
+      <div class="m"><div class="v">ипотека</div><div class="l">и рассрочка, помогаем оформить</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="images/hero.jpg" alt="Частный дом Свой Дом в лесу">
+    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="glasscard glass glass-refract" data-mag>
+      <div><div class="gc-v">от 49 000 ₽</div><div class="gc-l">за м² · смета онлайн за 2 минуты</div></div>
+      <div class="gc-btn">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- FACTS -->
+<div class="band"><div class="wrap"><div class="facts">
+  <div class="bigstat" data-anim><div class="v">158</div><div class="l">домов построено за 10 лет</div></div>
+  <div class="bigstat" data-anim><div class="v">98</div><div class="l">семей живут в наших домах</div></div>
+  <p class="run" data-anim><b>15 собственных бригад</b> и прораб на каждом объекте. Фотоотчёт после каждого этапа. <b>5 лет</b> гарантии документально.</p>
+</div></div></div>
+
+<!-- HOW -->
+<section class="sec" id="how"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Как мы строим</div>
+    <h2 data-anim>Четыре этапа,<br>которые видно до рубля</h2>
+    <p class="lead" data-anim>Считаем по сметам своих объектов, а не по среднему рынку. Цена в договоре не двигается по ходу стройки.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-anim>
+      <div class="st-txt"><div class="st-nr">01</div><h3>Проект и смета</h3><p>Выезжаем на участок, делаем геологию и проект. Смету собираем по реальным объектам — вы видите каждую строку до начала работ.</p><div class="st-spec">договор с фиксированной ценой</div></div>
+      <div class="st-img"><img src="images/aerial.jpg" alt="Проект дома, вид сверху"></div>
+    </div>
+    <div class="step" data-anim>
+      <div class="st-txt"><div class="st-nr">02</div><h3>Коробка под крышу</h3><p>Фундамент, стены из газоблока D500, перекрытие и кровля. За один сезон дом стоит под крышей.</p><div class="st-spec">фундамент · газоблок · перекрытие · кровля</div></div>
+      <div class="st-img"><img src="images/winter.jpg" alt="Коробка дома"></div>
+    </div>
+    <div class="step" data-anim>
+      <div class="st-txt"><div class="st-nr">03</div><h3>Тёплый контур</h3><p>Облицовка фасада, монтаж окон, утепление перекрытий и цоколя. Дом готов пережить зиму.</p><div class="st-spec">фасад · окна WHS · утепление</div></div>
+      <div class="st-img"><img src="images/interior.jpg" alt="Тёплый контур"></div>
+    </div>
+    <div class="step" data-anim>
+      <div class="st-txt"><div class="st-nr">04</div><h3>Ключи</h3><p>Инженерные сети и чистовая отделка. Заезжаете и живёте — без доделок своими руками.</p><div class="st-spec">инженерия · чистовая отделка</div></div>
+      <div class="st-img"><img src="images/hero.jpg" alt="Готовый дом"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="sec tight" id="projects"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Проекты</div>
+    <h2 data-anim>Дома, которые<br>мы построили</h2>
+  </div>
+  <div class="pwrap">
+    <a href="#" class="proj feat" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/aerial.jpg" alt="Проект Озёрный"></div>
+      <div class="pinfo"><div><h3>Озёрный</h3><div class="pmeta">240 м² · 1 этаж · 5 спален · эксплуатируемая кровля</div></div><div class="pprice"><div class="v">от 21,0 млн ₽</div><div class="t">под ключ</div></div></div>
+    </a>
+    <div class="pcol">
+      <a href="#" class="proj small" data-anim data-mag>
+        <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/winter.jpg" alt="Проект Снежный"></div>
+        <div class="pinfo"><div><h3>Снежный</h3><div class="pmeta">145 м² · 1 этаж · 3 спальни</div></div><div class="pprice"><div class="v">от 13,1 млн ₽</div><div class="t">тёплый контур</div></div></div>
+      </a>
+      <a href="#" class="proj small" data-anim data-mag>
+        <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/hero.jpg" alt="Проект Лесной"></div>
+        <div class="pinfo"><div><h3>Лесной</h3><div class="pmeta">185 м² · 1 этаж · 4 спальни</div></div><div class="pprice"><div class="v">от 16,6 млн ₽</div><div class="t">под ключ</div></div></div>
+      </a>
+    </div>
+  </div>
+  <div class="more"><a href="#" class="cta cta-line" data-mag>Все проекты <span class="ar">→</span></a></div>
+</div></section>
+
+<!-- CREAM -->
+<section class="cream"><div class="wrap"><div class="calc">
+  <div>
+    <div class="kicker" data-anim>Смета онлайн</div>
+    <h2 data-anim>Посчитайте свой дом<br>за две минуты</h2>
+    <p data-anim>Выбираете площадь, этажность и материалы — дом собирается на экране, а цена считается вживую. Смету пришлём на почту.</p>
+    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-anim data-mag>Открыть калькулятор <span class="ar">→</span></a>
+  </div>
+  <div class="steps-min" data-anim>
+    <div class="smr"><span class="n">01</span><span>Простые параметры дома</span></div>
+    <div class="smr"><span class="n">02</span><span>Дом строится на экране</span></div>
+    <div class="smr"><span class="n">03</span><span>Точная цена и смета</span></div>
+  </div>
+</div></div></section>
+
+<!-- REGIONS -->
+<section class="sec" id="regions"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Где строим</div>
+    <h2 data-anim>Тверь, область<br>и Подмосковье</h2>
+  </div>
+  <div class="regs">
+    <div class="reg" data-anim><div class="rk">Домашний регион</div><h3>Тверь и область</h3><p>Офис, производство и большинство объектов. Выезд на участок, геология и проект — на месте.</p></div>
+    <div class="reg" data-anim><div class="rk">Выезд +400 км</div><h3>Москва и МО</h3><p>Строим в Подмосковье со своей логистикой и тем же контролем качества.</p></div>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final"><div class="wrap">
+  <div class="kicker" data-anim>Свой Дом</div>
+  <h2 data-anim>Начнём с вашего<br><span class="it">участка</span></h2>
+  <p class="lead" data-anim>Рассчитайте дом онлайн или оставьте заявку — перезвоним, обсудим участок и бюджет.</p>
+  <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-anim data-mag>Рассчитать свой дом <span class="ar">→</span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <svg class="logo-svg" viewBox="0 0 1913.1 320.0" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#D13A20" stroke-width="11.31" stroke-linecap="round"><path d="M126.80 58.51L153.20 84.91M153.20 58.51L126.80 84.91"/><path d="M95.37 89.94L121.77 116.34M121.77 89.94L95.37 116.34"/><path d="M126.80 89.94L153.20 116.34M153.20 89.94L126.80 116.34"/><path d="M158.23 89.94L184.63 116.34M184.63 89.94L158.23 116.34"/><path d="M63.94 121.37L90.34 147.77M90.34 121.37L63.94 147.77"/><path d="M95.37 121.37L121.77 147.77M121.77 121.37L95.37 147.77"/><path d="M126.80 121.37L153.20 147.77M153.20 121.37L126.80 147.77"/><path d="M158.23 121.37L184.63 147.77M184.63 121.37L158.23 147.77"/><path d="M189.66 121.37L216.06 147.77M216.06 121.37L189.66 147.77"/><path d="M32.51 152.80L58.91 179.20M58.91 152.80L32.51 179.20"/><path d="M63.94 152.80L90.34 179.20M90.34 152.80L63.94 179.20"/><path d="M95.37 152.80L121.77 179.20M121.77 152.80L95.37 179.20"/><path d="M126.80 152.80L153.20 179.20M153.20 152.80L126.80 179.20"/><path d="M158.23 152.80L184.63 179.20M184.63 152.80L158.23 179.20"/><path d="M189.66 152.80L216.06 179.20M216.06 152.80L189.66 179.20"/><path d="M221.09 152.80L247.49 179.20M247.49 152.80L221.09 179.20"/><path d="M63.94 184.23L90.34 210.63M90.34 184.23L63.94 210.63"/><path d="M95.37 184.23L121.77 210.63M121.77 184.23L95.37 210.63"/><path d="M126.80 184.23L153.20 210.63M153.20 184.23L126.80 210.63"/><path d="M158.23 184.23L184.63 210.63M184.63 184.23L158.23 210.63"/><path d="M189.66 184.23L216.06 210.63M216.06 184.23L189.66 210.63"/><path d="M63.94 215.66L90.34 242.06M90.34 215.66L63.94 242.06"/><path d="M95.37 215.66L121.77 242.06M121.77 215.66L95.37 242.06"/><path d="M158.23 215.66L184.63 242.06M184.63 215.66L158.23 242.06"/><path d="M189.66 215.66L216.06 242.06M216.06 215.66L189.66 242.06"/><path d="M63.94 247.09L90.34 273.49M90.34 247.09L63.94 273.49"/><path d="M95.37 247.09L121.77 273.49M121.77 247.09L95.37 273.49"/><path d="M158.23 247.09L184.63 273.49M184.63 247.09L158.23 273.49"/><path d="M189.66 247.09L216.06 273.49M216.06 247.09L189.66 273.49"/></g><path fill="#F5F3EE" d="M294.85714285714283 176.0Q294.85714285714283 143.14285714285714 306.1428571428571 119.57142857142857Q317.42857142857144 96.0 337.8571428571429 83.85714285714286Q358.2857142857143 71.71428571428572 385.1428571428571 71.71428571428572Q401.42857142857144 71.71428571428572 418.0 81.14285714285717Q424.2857142857143 84.57142857142858 430.57142857142856 90.2857142857143Q435.42857142857144 82.85714285714286 440.57142857142856 78.57142857142858Q445.71428571428567 74.85714285714286 446.2857142857143 74.57142857142858H453.42857142857144V128.85714285714286H442.0Q438.2857142857143 115.14285714285714 430.8571428571429 104.0Q424.0 93.14285714285717 413.8571428571429 86.00000000000001Q403.7142857142857 78.85714285714286 390.57142857142856 78.85714285714286Q370.85714285714283 78.85714285714286 357.85714285714283 101.71428571428572Q344.85714285714283 124.57142857142858 344.85714285714283 176.0Q344.85714285714283 228.28571428571428 359.0 250.71428571428572Q373.1428571428571 273.14285714285717 397.7142857142857 273.14285714285717Q411.1428571428571 273.14285714285717 423.2857142857143 265.57142857142856Q435.42857142857144 258.0 443.0 245.42857142857144Q450.57142857142856 232.85714285714286 450.57142857142856 218.85714285714286H457.71428571428567Q457.71428571428567 235.14285714285714 449.0 249.28571428571428Q440.2857142857143 263.42857142857144 425.2857142857143 271.8571428571429Q410.2857142857143 280.2857142857143 392.0 280.2857142857143Q346.2857142857143 280.2857142857143 320.57142857142856 253.14285714285714Q294.85714285714283 226.0 294.85714285714283 176.0Z M481.99999999999994 271.7142857142857 499.1428571428571 267.42857142857144V84.57142857142858L481.99999999999994 80.2857142857143V76.0H559.1428571428571Q602.5714285714286 76.0 623.0 89.85714285714286Q643.4285714285713 103.71428571428572 643.4285714285713 126.0Q643.4285714285713 141.42857142857144 634.5714285714284 150.85714285714286Q625.7142857142857 160.28571428571428 612.0 164.85714285714286Q597.4285714285713 170.0 580.5714285714286 170.28571428571428V171.71428571428572Q601.4285714285713 172.57142857142858 616.8571428571428 178.0Q632.5714285714286 183.14285714285717 643.0 194.0Q653.4285714285713 204.85714285714286 653.4285714285713 221.71428571428572Q653.4285714285713 247.14285714285714 632.5714285714284 261.57142857142856Q611.7142857142857 276.0 564.8571428571428 276.0H481.99999999999994ZM559.1428571428571 167.42857142857144Q568.5714285714286 167.42857142857144 576.7142857142857 162.14285714285717Q584.8571428571428 156.85714285714286 589.8571428571428 147.28571428571428Q594.8571428571428 137.71428571428572 594.8571428571428 126.0Q594.8571428571428 113.42857142857144 589.8571428571428 103.71428571428572Q584.8571428571428 94.0 576.7142857142857 88.57142857142858Q568.5714285714286 83.14285714285717 559.1428571428571 83.14285714285717H546.2857142857142V167.42857142857144ZM564.8571428571428 268.85714285714283Q582.5714285714286 268.85714285714283 593.7142857142857 256.2857142857143Q604.8571428571428 243.71428571428572 604.8571428571428 221.71428571428572Q604.8571428571428 199.71428571428572 593.7142857142857 187.14285714285717Q582.5714285714286 174.57142857142858 564.8571428571428 174.57142857142858H546.2857142857142V268.85714285714283Z M674.8571428571429 176.0Q674.8571428571429 142.85714285714286 686.2857142857142 119.42857142857143Q697.7142857142857 96.0 718.7142857142857 83.85714285714286Q739.7142857142857 71.71428571428572 767.7142857142857 71.71428571428572Q795.7142857142857 71.71428571428572 816.7142857142857 83.85714285714286Q837.7142857142857 96.0 849.1428571428571 119.42857142857143Q860.5714285714286 142.85714285714286 860.5714285714286 176.0Q860.5714285714286 209.14285714285717 849.1428571428571 232.57142857142858Q837.7142857142857 256.0 816.7142857142857 268.1428571428571Q795.7142857142857 280.2857142857143 767.7142857142857 280.2857142857143Q739.7142857142857 280.2857142857143 718.7142857142857 268.1428571428571Q697.7142857142857 256.0 686.2857142857142 232.57142857142858Q674.8571428571429 209.14285714285717 674.8571428571429 176.0ZM810.5714285714286 176.0Q810.5714285714286 140.2857142857143 804.2857142857142 118.2857142857143Q798.0 96.2857142857143 788.4285714285714 86.85714285714288Q778.8571428571429 77.42857142857144 767.7142857142857 77.42857142857144Q756.5714285714286 77.42857142857144 747.0 86.85714285714288Q737.4285714285714 96.2857142857143 731.1428571428571 118.2857142857143Q724.8571428571429 140.2857142857143 724.8571428571429 176.0Q724.8571428571429 211.71428571428572 731.1428571428571 233.71428571428572Q737.4285714285714 255.71428571428572 747.0 265.1428571428571Q756.5714285714286 274.57142857142856 767.7142857142857 274.57142857142856Q778.8571428571429 274.57142857142856 788.4285714285714 265.1428571428571Q798.0 255.71428571428572 804.2857142857142 233.71428571428572Q810.5714285714286 211.71428571428572 810.5714285714286 176.0Z M942.0 31.714285714285722Q942.0 24.285714285714306 946.8571428571429 19.42857142857146Q951.7142857142858 14.571428571428612 959.1428571428571 14.571428571428612Q959.7142857142858 14.571428571428612 965.7142857142858 15.428571428571445L969.1428571428571 16.0V47.428571428571445Q969.4285714285714 47.428571428571445 973.2857142857142 48.857142857142875Q977.1428571428571 50.285714285714306 984.8571428571429 50.285714285714306Q992.5714285714286 50.285714285714306 996.4285714285714 48.857142857142875Q1000.2857142857143 47.428571428571445 1000.5714285714286 47.428571428571445V16.0L1004.0 15.428571428571445Q1010.0 14.571428571428612 1010.5714285714286 14.571428571428612Q1018.0 14.571428571428612 1022.8571428571429 19.42857142857146Q1027.7142857142858 24.285714285714306 1027.7142857142858 31.714285714285722Q1027.7142857142858 42.285714285714306 1017.2857142857143 49.14285714285715Q1006.8571428571429 56.0 984.8571428571429 56.0Q962.8571428571429 56.0 952.4285714285714 49.14285714285715Q942.0 42.285714285714306 942.0 31.714285714285722ZM887.7142857142858 276.0V271.7142857142857L904.8571428571429 267.42857142857144V84.57142857142858L887.7142857142858 80.2857142857143V76.0H969.1428571428571V80.2857142857143L952.0 84.57142857142858V228.85714285714286L1019.1428571428571 106.0V84.57142857142858L1002.0 80.2857142857143V76.0H1083.4285714285716V80.2857142857143L1066.2857142857142 84.57142857142858V267.42857142857144L1083.4285714285716 271.7142857142857V276.0H1002.0V271.7142857142857L1019.1428571428571 267.42857142857144V123.14285714285714L952.0 246.0V267.42857142857144L969.1428571428571 271.7142857142857V276.0Z M1174.857142857143 268.85714285714283H1197.7142857142858Q1204.5714285714287 263.7142857142857 1211.7142857142858 254.0Q1226.2857142857144 233.14285714285714 1227.7142857142858 204.57142857142856L1233.4285714285716 86.0L1213.4285714285716 80.2857142857143V76.0H1363.4285714285716V80.2857142857143L1346.2857142857142 84.57142857142858V268.85714285714283H1373.4285714285716V324.57142857142856H1364.857142857143Q1358.0 319.7142857142857 1352.5714285714287 312.0Q1340.5714285714287 295.42857142857144 1340.5714285714287 276.0H1207.7142857142858Q1207.7142857142858 295.14285714285717 1195.4285714285716 312.0Q1190.0 319.7142857142857 1183.4285714285716 324.57142857142856H1174.857142857143ZM1299.142857142857 268.85714285714283V83.14285714285717H1242.0L1236.2857142857144 204.57142857142856Q1234.857142857143 233.42857142857144 1221.142857142857 254.0Q1214.857142857143 263.42857142857144 1207.7142857142858 268.85714285714283Z"/><g fill="none" stroke="#D13A20" stroke-width="10.29" stroke-linecap="round"><path d="M1477.71 78.29L1501.71 102.29M1501.71 78.29L1477.71 102.29"/><path d="M1449.14 106.86L1473.14 130.86M1473.14 106.86L1449.14 130.86"/><path d="M1477.71 106.86L1501.71 130.86M1501.71 106.86L1477.71 130.86"/><path d="M1506.29 106.86L1530.29 130.86M1530.29 106.86L1506.29 130.86"/><path d="M1420.57 135.43L1444.57 159.43M1444.57 135.43L1420.57 159.43"/><path d="M1449.14 135.43L1473.14 159.43M1473.14 135.43L1449.14 159.43"/><path d="M1477.71 135.43L1501.71 159.43M1501.71 135.43L1477.71 159.43"/><path d="M1506.29 135.43L1530.29 159.43M1530.29 135.43L1506.29 159.43"/><path d="M1534.86 135.43L1558.86 159.43M1558.86 135.43L1534.86 159.43"/><path d="M1392.00 164.00L1416.00 188.00M1416.00 164.00L1392.00 188.00"/><path d="M1420.57 164.00L1444.57 188.00M1444.57 164.00L1420.57 188.00"/><path d="M1449.14 164.00L1473.14 188.00M1473.14 164.00L1449.14 188.00"/><path d="M1506.29 164.00L1530.29 188.00M1530.29 164.00L1506.29 188.00"/><path d="M1534.86 164.00L1558.86 188.00M1558.86 164.00L1534.86 188.00"/><path d="M1563.43 164.00L1587.43 188.00M1587.43 164.00L1563.43 188.00"/><path d="M1420.57 192.57L1444.57 216.57M1444.57 192.57L1420.57 216.57"/><path d="M1449.14 192.57L1473.14 216.57M1473.14 192.57L1449.14 216.57"/><path d="M1477.71 192.57L1501.71 216.57M1501.71 192.57L1477.71 216.57"/><path d="M1506.29 192.57L1530.29 216.57M1530.29 192.57L1506.29 216.57"/><path d="M1534.86 192.57L1558.86 216.57M1558.86 192.57L1534.86 216.57"/><path d="M1449.14 221.14L1473.14 245.14M1473.14 221.14L1449.14 245.14"/><path d="M1477.71 221.14L1501.71 245.14M1501.71 221.14L1477.71 245.14"/><path d="M1506.29 221.14L1530.29 245.14M1530.29 221.14L1506.29 245.14"/><path d="M1477.71 249.71L1501.71 273.71M1501.71 249.71L1477.71 273.71"/></g><path fill="#F5F3EE" d="M1641.7142857142858 111.71428571428572V263.14285714285717L1664.5714285714287 271.7142857142857V276.0H1610.2857142857144V271.7142857142857L1633.142857142857 263.14285714285717V84.57142857142858L1613.142857142857 80.2857142857143V76.0H1651.7142857142858Q1666.5714285714287 76.0 1675.2857142857142 82.14285714285715Q1684.0 88.2857142857143 1690.2857142857144 100.2857142857143L1752.5714285714287 219.42857142857144L1800.2857142857142 100.2857142857143Q1805.142857142857 87.71428571428572 1813.4285714285716 81.85714285714286Q1821.7142857142858 76.0 1838.857142857143 76.0H1868.857142857143V80.2857142857143L1851.7142857142858 84.57142857142858V267.42857142857144L1868.857142857143 271.7142857142857V276.0H1787.4285714285716V271.7142857142857L1804.5714285714287 267.42857142857144V111.71428571428572L1737.4285714285716 278.85714285714283H1728.857142857143Z"/></svg>
+      <p class="fnote">Строим частные дома в Твери, Тверской области и Подмосковье. 10 лет на рынке, 158 построенных домов.</p>
+    </div>
+    <div><h4>Навигация</h4><a href="#projects">Проекты</a><a href="#how">Как строим</a><a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a></div>
+    <div><h4>Регионы</h4><a href="#regions">Тверь и область</a><a href="#regions">Москва и МО</a><a href="#bali" id="bali">Бали</a></div>
+    <div><h4>Связаться</h4><a href="tel:+7">+7 (···) ···-··-··</a><a href="#">Telegram</a><a href="#">WhatsApp</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 Свой Дом · Тверь · Москва и область</span><span>Цены предварительные, уточняются по проекту</span></div>
+</div></footer>
+
+<script>
+// Chromium detect → включаем SVG-преломление стекла
+(function(){var ua=navigator.userAgent;var isCr=/Chrome|Chromium|CriOS/.test(ua)&&!/Edg|OPR|SamsungBrowser/.test(ua);if(isCr)document.documentElement.className+=' cr';})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script>
+/* ---------- AURORA shader (vanilla WebGL, с фолбэком) ---------- */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cv=document.getElementById('aurora');
+  if(reduce||!cv){if(cv)cv.style.display='none';return;}
+  var gl=cv.getContext('webgl')||cv.getContext('experimental-webgl');
+  if(!gl){cv.style.display='none';return;}
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs='precision highp float;uniform vec2 r;uniform float t;'+
+    'float h(vec2 x){return fract(sin(dot(x,vec2(41.3,289.1)))*43758.5453);}'+
+    'float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);'+
+    'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+    'float fbm(vec2 x){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(x);x*=2.03;a*=.5;}return v;}'+
+    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv;q.x*=r.x/r.y;'+
+    'float f=fbm(q*2.3+vec2(t*.03,t*.015));'+
+    'f=fbm(q*2.0+f*1.4+vec2(-t*.02,t*.025));'+
+    'float g=smoothstep(.2,1.0,f);'+
+    'vec3 base=vec3(.09,.098,.11);'+
+    'vec3 red=vec3(.82,.23,.12);'+
+    'vec3 col=base+red*g*.26*(1.0-uv.y*.5);'+
+    'col+=red*pow(g,3.0)*.12;'+
+    'gl_FragColor=vec4(col,1.0);}';
+  function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+  var dpr=Math.min(window.devicePixelRatio||1,1.4);
+  function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);}
+  size();addEventListener('resize',size);
+  var vis=true;document.addEventListener('visibilitychange',function(){vis=!document.hidden;});
+  var t0=performance.now();
+  function loop(now){if(vis){gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);}requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- nav / menu / motion / cursor ---------- */
+(function(){
+  var hdr=document.getElementById('hdr');
+  function onScroll(){hdr.classList.toggle('scr',window.scrollY>30);}
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+  var mm=document.getElementById('mmenu');
+  document.getElementById('burger').onclick=function(){mm.classList.add('on');};
+  document.getElementById('mclose').onclick=function(){mm.classList.remove('on');};
+  Array.prototype.forEach.call(mm.querySelectorAll('a'),function(a){a.onclick=function(){mm.classList.remove('on');};});
+
+  var fine=matchMedia('(pointer:fine)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* custom cursor + magnetic (desktop) */
+  if(fine){
+    var cur=document.getElementById('cursor');var cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;});
+    (function raf(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';requestAnimationFrame(raf);})();
+    document.querySelectorAll('a,button,[data-mag]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cur.classList.add('grow');});
+      el.addEventListener('mouseleave',function(){cur.classList.remove('grow');});
+    });
+    document.querySelectorAll('[data-mag]').forEach(function(el){
+      el.addEventListener('mousemove',function(e){var b=el.getBoundingClientRect();var mx=e.clientX-(b.left+b.width/2),my=e.clientY-(b.top+b.height/2);el.style.transform='translate('+mx*.18+'px,'+my*.28+'px)';});
+      el.addEventListener('mouseleave',function(){el.style.transform='';});
+    });
+  }else{var c=document.getElementById('cursor');if(c)c.style.display='none';}
+
+  if(reduce||!window.gsap)return;
+  if(window.Lenis){var lenis=new Lenis({lerp:.09});function lr(t){lenis.raf(t);requestAnimationFrame(lr);}requestAnimationFrame(lr);if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update);}
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('[data-anim]').forEach(function(el){gsap.from(el,{autoAlpha:0,y:26,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
+  gsap.utils.toArray('.hero-r img,.step .st-img img,.proj .pimg img').forEach(function(img,i){gsap.from(img,{clipPath:(i%2?'inset(0 0 100% 0)':'inset(0 100% 0 0)'),duration:1.1,ease:'power4.out',scrollTrigger:{trigger:img,start:'top 92%'}});});
+  gsap.utils.toArray('.bigstat .v').forEach(function(v){var end=parseInt(v.textContent,10);if(isNaN(end))return;var o={n:0};gsap.to(o,{n:end,duration:1.4,ease:'power2.out',snap:{n:1},scrollTrigger:{trigger:v,start:'top 90%'},onUpdate:function(){v.textContent=Math.round(o.n);}});});
+})();
+</script>
+</body>
+</html>
