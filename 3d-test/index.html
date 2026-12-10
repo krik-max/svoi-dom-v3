@@ -74,6 +74,12 @@ input[type=range]{width:100%;accent-color:var(--red)}
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const state={area:145,floors:1,roof:'gable',facade:'graphite',addons:new Set()};
@@ -104,17 +110,31 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x1b2030,46,135);
 
-/* dusk-окружение из градиента → PMREM (тёплый горизонт отражается в стекле) */
-function duskEnv(){
+/* окружение: мгновенный градиент-фолбэк, поверх — настоящий HDRI-закат */
+const pmrem=new THREE.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();
+function duskGradTex(){
   const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,0,512);
   g.addColorStop(0,'#2a3a5e');g.addColorStop(.46,'#5a6690');g.addColorStop(.55,'#b593a0');
   g.addColorStop(.63,'#edb27f');g.addColorStop(.70,'#ffc98a');g.addColorStop(.78,'#5a4740');g.addColorStop(1,'#20222a');
   x.fillStyle=g;x.fillRect(0,0,1024,512);
-  const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;tex.colorSpace=THREE.SRGBColorSpace;
-  const pm=new THREE.PMREMGenerator(renderer);const env=pm.fromEquirectangular(tex).texture;pm.dispose();tex.dispose();return env;
+  const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;tex.colorSpace=THREE.SRGBColorSpace;return tex;
 }
-scene.environment=duskEnv();
+function applyEnv(tex,asBg){
+  tex.mapping=THREE.EquirectangularReflectionMapping;
+  const env=pmrem.fromEquirectangular(tex).texture;
+  scene.environment=env;
+  if(asBg){scene.background=env;scene.backgroundBlurriness=0.42;scene.backgroundIntensity=0.85;}
+  tex.dispose();
+}
+applyEnv(duskGradTex(),false); // фолбэк сразу
+new RGBELoader().setDataType(THREE.HalfFloatType).load(
+  'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/belfast_sunset_puresky_1k.hdr',
+  (hdr)=>{applyEnv(hdr,true);HDRI_OK=true;tuneLightsForHDRI();},
+  undefined,
+  ()=>{console.warn('HDRI не загрузился — остаётся градиент');}
+);
+let HDRI_OK=false;
 
 const camera=new THREE.PerspectiveCamera(34,1,0.1,500);
 camera.position.set(19,11,21);
@@ -124,7 +144,7 @@ controls.minDistance=14;controls.maxDistance=52;controls.minPolarAngle=.5;contro
 controls.autoRotate=true;controls.autoRotateSpeed=.5;controls.target.set(0,2.6,0);
 
 /* ---------- свет (dusk) ---------- */
-scene.add(new THREE.HemisphereLight(0x8293b8,0x241a10,1.05));
+const hemi=new THREE.HemisphereLight(0x8293b8,0x241a10,1.05);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffdcac,3.0);
 sun.position.set(-14,15,20);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=1;sun.shadow.camera.far=90;
@@ -132,6 +152,8 @@ sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=28;s
 sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.02;scene.add(sun);
 const back=new THREE.DirectionalLight(0x7f93d0,0.7);back.position.set(12,8,-16);scene.add(back);
 const fill=new THREE.DirectionalLight(0xffe9d0,0.6);fill.position.set(7,6,22);scene.add(fill);
+// когда HDRI активен — он несёт заполняющий свет, ручной глушим, солнце оставляем для теней
+function tuneLightsForHDRI(){hemi.intensity=0.25;sun.intensity=1.9;back.intensity=0.2;fill.intensity=0.25;}
 
 /* ---------- материалы ---------- */
 const FACADE={graphite:0x474b52, wood:0x5e4e3c, white:0xdcd6c9};
@@ -144,7 +166,7 @@ const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metaln
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
 const matBase=new THREE.MeshStandardMaterial({color:0x34353a,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.6;
 const matGlass=new THREE.MeshPhysicalMaterial({color:0x0f1820,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.1});matGlass.envMapIntensity=1.15;
-const matGlow=new THREE.MeshStandardMaterial({color:0x241f18,emissive:0xe8c79a,emissiveIntensity:.3});
+const matGlow=new THREE.MeshStandardMaterial({color:0x241f18,emissive:0xf0c891,emissiveIntensity:.62});
 const matDoor=new THREE.MeshStandardMaterial({color:0x202227,roughness:.5,metalness:.2});
 const matTree=new THREE.MeshStandardMaterial({color:0x18241a,roughness:1,flatShading:true});matTree.envMapIntensity=.12;
 const matTrunk=new THREE.MeshStandardMaterial({color:0x3a2c22,roughness:1});
@@ -245,14 +267,26 @@ function rebuild(){
 }
 rebuild();
 
-/* ---------- resize / loop ---------- */
+/* ---------- пост-обработка (bloom + SMAA) ---------- */
 const stage=document.getElementById('stage');
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+let composer=null,bloom=null;
+try{
+  composer=new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  bloom=new UnrealBloomPass(new THREE.Vector2(16,9),0.34,0.5,0.92); // strength, radius, threshold — мягкий, только яркие окна
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  composer.addPass(new SMAAPass());
+}catch(e){console.warn('постобработка недоступна, рисуем напрямую',e);composer=null;}
+
+/* ---------- resize / loop ---------- */
+function resize(){const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(2,devicePixelRatio);
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  if(composer){composer.setPixelRatio(dpr);composer.setSize(w,h);}if(bloom)bloom.setSize(w,h);}
 resize();new ResizeObserver(resize).observe(stage);
 document.getElementById('load').style.display='none';
-let first=true;
-(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);
-  if(first){first=false;}})();
+(function loop(){requestAnimationFrame(loop);controls.update();
+  if(composer)composer.render();else renderer.render(scene,camera);})();
 
 /* ---------- UI ---------- */
 const area=document.getElementById('area');
