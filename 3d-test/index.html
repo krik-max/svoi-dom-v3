@@ -99,7 +99,7 @@ const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(2,devicePixelRatio));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.5;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x1b2030,46,135);
@@ -124,8 +124,8 @@ controls.minDistance=14;controls.maxDistance=52;controls.minPolarAngle=.5;contro
 controls.autoRotate=true;controls.autoRotateSpeed=.5;controls.target.set(0,2.6,0);
 
 /* ---------- свет (dusk) ---------- */
-scene.add(new THREE.HemisphereLight(0x6a7ba0,0x20160e,0.9));
-const sun=new THREE.DirectionalLight(0xffd8a6,3.1);
+scene.add(new THREE.HemisphereLight(0x8293b8,0x241a10,1.25));
+const sun=new THREE.DirectionalLight(0xffdcac,3.6);
 sun.position.set(-14,15,20);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=1;sun.shadow.camera.far=90;
 sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;
@@ -134,7 +134,7 @@ const back=new THREE.DirectionalLight(0x7f93d0,0.7);back.position.set(12,8,-16);
 const fill=new THREE.DirectionalLight(0xffe9d0,0.6);fill.position.set(7,6,22);scene.add(fill);
 
 /* ---------- материалы ---------- */
-const FACADE={graphite:0x3a3e44, wood:0x7a5836, white:0xdcd6c9};
+const FACADE={graphite:0x474b52, wood:0x7a5836, white:0xdcd6c9};
 function claddingMat(col){
   const m=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.02,bumpMap:BUMP_PLANK,bumpScale:.012});
   m.envMapIntensity=.95;return m;
@@ -144,7 +144,7 @@ const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metaln
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
 const matBase=new THREE.MeshStandardMaterial({color:0x34353a,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.6;
 const matGlass=new THREE.MeshPhysicalMaterial({color:0x0f1820,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.1});matGlass.envMapIntensity=1.15;
-const matGlow=new THREE.MeshStandardMaterial({color:0x2a2620,emissive:0xffc488,emissiveIntensity:.5});
+const matGlow=new THREE.MeshStandardMaterial({color:0x241f18,emissive:0xe8c79a,emissiveIntensity:.3});
 const matDoor=new THREE.MeshStandardMaterial({color:0x202227,roughness:.5,metalness:.2});
 const matTree=new THREE.MeshStandardMaterial({color:0x18241a,roughness:1,flatShading:true});matTree.envMapIntensity=.12;
 const matTrunk=new THREE.MeshStandardMaterial({color:0x3a2c22,roughness:1});
@@ -158,7 +158,7 @@ function conifer(x,z,s){const g=new THREE.Group();
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.18*s,1*s,6),matTrunk);tr.position.y=.5*s;tr.castShadow=true;g.add(tr);
   [[1.6,1.7],[1.15,2.8],[.72,3.7]].forEach(([r,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r*s,1.8*s,8),matTree);c.position.y=y*s;c.castShadow=true;g.add(c);});
   g.position.set(x,0,z);scene.add(g);}
-conifer(-20,-15,1.8);conifer(21,-18,2.2);conifer(24,-6,1.9);conifer(-23,-6,1.7);conifer(-25,7,1.8);conifer(25,9,1.6);conifer(18,17,1.4);conifer(-18,18,1.5);
+// деревья убраны: низкополигональные ёлки давали «игровой» вид. Чистый дом в дымке читается премиальнее.
 /* тёплые споты от окон (без теней) */
 for(const p of [[0,2.3,9],[-6,2.3,7]]){const l=new THREE.PointLight(0xffb266,.28,22,2);l.position.set(...p);scene.add(l);}
 
@@ -167,7 +167,7 @@ let houseGroup=null;
 function winPane(x,y,z,ww,wh,g){
   const fr=new THREE.Mesh(new THREE.BoxGeometry(ww+.16,wh+.16,.12),matFrame);fr.position.set(x,y,z-.03);fr.castShadow=true;g.add(fr);
   const gl=new THREE.Mesh(new THREE.BoxGeometry(ww,wh,.05),matGlass);gl.position.set(x,y,z);g.add(gl);
-  const gw=new THREE.Mesh(new THREE.PlaneGeometry(ww-.05,wh-.05),matGlow);gw.position.set(x,y,z-.12);g.add(gw);
+  const gw=new THREE.Mesh(new THREE.PlaneGeometry(ww*.68,wh*.72),matGlow);gw.position.set(x,y-wh*.08,z-.2);g.add(gw);
   // средник
   const m=new THREE.Mesh(new THREE.BoxGeometry(.05,wh,.07),matFrame);m.position.set(x,y,z+.01);g.add(m);
 }
