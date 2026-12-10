@@ -134,12 +134,12 @@ const back=new THREE.DirectionalLight(0x7f93d0,0.7);back.position.set(12,8,-16);
 const fill=new THREE.DirectionalLight(0xffe9d0,0.6);fill.position.set(7,6,22);scene.add(fill);
 
 /* ---------- материалы ---------- */
-const FACADE={graphite:0x474b52, wood:0x7a5836, white:0xdcd6c9};
+const FACADE={graphite:0x474b52, wood:0x5e4e3c, white:0xdcd6c9};
 function claddingMat(col){
   const m=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.02,bumpMap:BUMP_PLANK,bumpScale:.012});
   m.envMapIntensity=.95;return m;
 }
-const matWood=new THREE.MeshStandardMaterial({color:0x6b4f33,roughness:.62,metalness:0,bumpMap:BUMP_PLANK,bumpScale:.02});matWood.envMapIntensity=.7;
+const matWood=new THREE.MeshStandardMaterial({color:0x55473a,roughness:.74,metalness:0,bumpMap:BUMP_PLANK,bumpScale:.02});matWood.envMapIntensity=.5;
 const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metalness:.2});matRoof.envMapIntensity=.9;matRoof.flatShading=true;
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
 const matBase=new THREE.MeshStandardMaterial({color:0x34353a,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.6;
@@ -160,7 +160,7 @@ function conifer(x,z,s){const g=new THREE.Group();
   g.position.set(x,0,z);scene.add(g);}
 // деревья убраны: низкополигональные ёлки давали «игровой» вид. Чистый дом в дымке читается премиальнее.
 /* тёплые споты от окон (без теней) */
-for(const p of [[0,2.3,9],[-6,2.3,7]]){const l=new THREE.PointLight(0xffb266,.28,22,2);l.position.set(...p);scene.add(l);}
+for(const p of [[0,2.3,9],[-6,2.3,7]]){const l=new THREE.PointLight(0xffc596,.16,20,2);l.position.set(...p);scene.add(l);}
 
 /* ---------- параметрический дом ---------- */
 let houseGroup=null;
