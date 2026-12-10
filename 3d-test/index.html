@@ -162,20 +162,27 @@ function phTex(slug,map,srgb){const t=texLoader.load(TBASE+slug+'/'+slug+'_'+map
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
 function phSet(slug,rx,ry,rot){const s={map:phTex(slug,'diff',true),normalMap:phTex(slug,'nor_gl',false),roughnessMap:phTex(slug,'rough',false)};
   for(const k in s){s[k].repeat.set(rx,ry);if(rot){s[k].center.set(.5,.5);s[k].rotation=rot;}}return s;}
-const CLAD_TEX=phSet('weathered_planks',1.6,1.6,Math.PI/2);
-const WOOD_TEX=phSet('wood_planks',1,2.2,Math.PI/2);
-const CONC_TEX=phSet('painted_concrete',3,1.2,0);
+const CLAD_TEX=phSet('weathered_planks',1.6,1.6,Math.PI/2);   // тёплые доски — для фасада «Дерево»
+const WOOD_TEX=phSet('wood_planks',1,2.2,Math.PI/2);          // тёплое дерево — вставка
+const PANEL_TEX=phSet('painted_concrete',2.4,2.4,0);          // панель — для графита/светлого
+const CONC_TEX=phSet('painted_concrete',3,1.2,0);             // бетон-цоколь
 const GRASS_TEX=phSet('aerial_grass_rock',26,26,0);
 
 /* ---------- материалы ---------- */
-const FACADE={graphite:0x8a8f96, wood:0xcaa06a, white:0xd8d2c4}; // тинт поверх текстуры досок
-function claddingMat(col){
-  const m=new THREE.MeshStandardMaterial({color:col,roughness:.8,metalness:.02,
-    map:CLAD_TEX.map,normalMap:CLAD_TEX.normalMap,roughnessMap:CLAD_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});
-  m.envMapIntensity=.9;return m;
+// фасад: «Дерево» = тёплые доски; «Графит»/«Светлый» = нейтральная панель (дерево тинтом не обесцветить)
+function claddingMat(key){
+  if(key==='wood'){
+    const m=new THREE.MeshStandardMaterial({color:0xb98a58,roughness:.82,metalness:.02,
+      map:CLAD_TEX.map,normalMap:CLAD_TEX.normalMap,roughnessMap:CLAD_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});
+    m.envMapIntensity=.9;return m;
+  }
+  const tint=key==='white'?0xd7d1c4:0x3f434a;
+  const m=new THREE.MeshStandardMaterial({color:tint,roughness:.86,metalness:.02,
+    map:PANEL_TEX.map,normalMap:PANEL_TEX.normalMap,roughnessMap:PANEL_TEX.roughnessMap,normalScale:new THREE.Vector2(.35,.35)});
+  m.envMapIntensity=.7;return m;
 }
-const matWood=new THREE.MeshStandardMaterial({color:0xc69a63,roughness:.75,metalness:0,
-  map:WOOD_TEX.map,normalMap:WOOD_TEX.normalMap,roughnessMap:WOOD_TEX.roughnessMap,normalScale:new THREE.Vector2(.6,.6)});matWood.envMapIntensity=.55;
+const matWood=new THREE.MeshStandardMaterial({color:0x8a6e4a,roughness:.82,metalness:0,
+  map:WOOD_TEX.map,normalMap:WOOD_TEX.normalMap,roughnessMap:WOOD_TEX.roughnessMap,normalScale:new THREE.Vector2(.6,.6)});matWood.envMapIntensity=.5;
 const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metalness:.2});matRoof.envMapIntensity=.9;matRoof.flatShading=true;
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
 const matBase=new THREE.MeshStandardMaterial({color:0x9a9a98,roughness:.95,metalness:.02,
@@ -218,7 +225,7 @@ function buildHouse(st){
   const g=new THREE.Group();
   const per=st.area/st.floors;
   let w=clamp(Math.sqrt(per*1.4),6.5,17), d=clamp(per/w,5.5,13);
-  const fh=3.1,H=fh*st.floors, mat=claddingMat(FACADE[st.facade]);
+  const fh=3.1,H=fh*st.floors, mat=claddingMat(st.facade);
   // цоколь
   const base=new THREE.Mesh(new RoundedBoxGeometry(w+.3,.6,d+.3,2,.05),matBase);base.position.y=.3;base.castShadow=base.receiveShadow=true;g.add(base);
   // стены
