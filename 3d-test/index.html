@@ -242,8 +242,7 @@ function buildHouse(st){
     rows2.forEach(ry=>{winPane(d*0.22,ry,0,1.3,2.0,sg);winPane(-d*0.22,ry,0,1.3,2.0,sg);});});
   // дверь + козырёк
   const door=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.4,.12),matDoor);door.position.set(0,1.2+.6,d/2+.1);g.add(door);
-  const dh=new THREE.Mesh(new THREE.BoxGeometry(.09,2.4,.06),matFrame);dh.position.set(.42,1.8,d/2+.14);g.add(dh); // вертикальная ручка-планка
-  const canopy=new THREE.Mesh(new THREE.BoxGeometry(1.9,.14,.62),matRoof);canopy.position.set(0,.6+2.62,d/2+.34);canopy.castShadow=true;g.add(canopy);
+  const dh=new THREE.Mesh(new THREE.BoxGeometry(.07,1.1,.05),matFrame);dh.position.set(.42,1.5,d/2+.14);g.add(dh); // вертикальная ручка
   // терраса
   if(st.addons.has('terrace')){const tw=Math.min(5.5,w*.55),td=d*.7,tx=w/2+tw/2+.1;
     const deck=new THREE.Mesh(new THREE.BoxGeometry(tw,.22,td),matWood);deck.position.set(tx,.5,0);deck.castShadow=deck.receiveShadow=true;g.add(deck);
