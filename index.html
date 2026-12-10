@@ -67,8 +67,8 @@ header.scr{padding:10px 0}
 .hero-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 56px 56px max(40px,calc((100vw - var(--maxw))/2 + 40px))}
 .hero h1{font-family:var(--f-head);font-weight:600;font-size:clamp(44px,5.6vw,88px);line-height:.98;letter-spacing:-.025em;color:var(--cream)}
 .hero h1 .it{color:var(--red);font-weight:700}
-.geo-rotator{display:inline-grid;overflow:hidden;vertical-align:bottom}
-.geo-word{grid-area:1/1;color:inherit;white-space:nowrap;animation:geoIn .5s var(--d) both}
+.geo-rotator{display:inline-grid;overflow:hidden;vertical-align:baseline}
+.geo-word{grid-area:1/1;color:inherit;white-space:nowrap;font-size:.74em;animation:geoIn .5s var(--d) both}
 @keyframes geoIn{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 .geo-word.out{animation:geoOut .4s cubic-bezier(.4,0,1,1) both}
 @keyframes geoOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-100%);opacity:0}}
@@ -270,7 +270,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <section class="hero">
   <div class="hero-l">
     <div class="kicker" data-anim>Частные дома · Тверь и область</div>
-    <h1 data-anim>Строим дом<br>в <span class="geo-rotator" aria-label="Твери, Москве и Подмосковье"><span class="geo-word">Твери</span></span> за<br><span class="it">один сезон</span></h1>
+    <h1 data-anim>Построим дом<br>в&nbsp;<span class="geo-rotator" aria-label="Твери, Москве и Подмосковье"><span class="geo-word">Твери</span></span>&nbsp;за<br><span class="it">один сезон</span></h1>
     <p class="lead" data-anim>Газоблок D500, свои 15&nbsp;бригад, смета зафиксирована в договоре до рубля. 158&nbsp;домов за 10&nbsp;лет — покажем любой на участке.</p>
     <div class="hero-cta" data-anim>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
