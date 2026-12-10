@@ -155,16 +155,31 @@ const fill=new THREE.DirectionalLight(0xffe9d0,0.6);fill.position.set(7,6,22);sc
 // когда HDRI активен — он несёт заполняющий свет, ручной глушим, солнце оставляем для теней
 function tuneLightsForHDRI(){hemi.intensity=0.25;sun.intensity=1.9;back.intensity=0.2;fill.intensity=0.25;}
 
+/* ---------- PBR-текстуры (Poly Haven, CORS) ---------- */
+const texLoader=new THREE.TextureLoader();texLoader.crossOrigin='anonymous';
+const TBASE='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/';
+function phTex(slug,map,srgb){const t=texLoader.load(TBASE+slug+'/'+slug+'_'+map+'_1k.jpg');
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
+function phSet(slug,rx,ry,rot){const s={map:phTex(slug,'diff',true),normalMap:phTex(slug,'nor_gl',false),roughnessMap:phTex(slug,'rough',false)};
+  for(const k in s){s[k].repeat.set(rx,ry);if(rot){s[k].center.set(.5,.5);s[k].rotation=rot;}}return s;}
+const CLAD_TEX=phSet('weathered_planks',1.6,1.6,Math.PI/2);
+const WOOD_TEX=phSet('wood_planks',1,2.2,Math.PI/2);
+const CONC_TEX=phSet('painted_concrete',3,1.2,0);
+const GRASS_TEX=phSet('aerial_grass_rock',26,26,0);
+
 /* ---------- материалы ---------- */
-const FACADE={graphite:0x474b52, wood:0x5e4e3c, white:0xdcd6c9};
+const FACADE={graphite:0x8a8f96, wood:0xcaa06a, white:0xd8d2c4}; // тинт поверх текстуры досок
 function claddingMat(col){
-  const m=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.02,bumpMap:BUMP_PLANK,bumpScale:.012});
-  m.envMapIntensity=.95;return m;
+  const m=new THREE.MeshStandardMaterial({color:col,roughness:.8,metalness:.02,
+    map:CLAD_TEX.map,normalMap:CLAD_TEX.normalMap,roughnessMap:CLAD_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});
+  m.envMapIntensity=.9;return m;
 }
-const matWood=new THREE.MeshStandardMaterial({color:0x55473a,roughness:.74,metalness:0,bumpMap:BUMP_PLANK,bumpScale:.02});matWood.envMapIntensity=.5;
+const matWood=new THREE.MeshStandardMaterial({color:0xc69a63,roughness:.75,metalness:0,
+  map:WOOD_TEX.map,normalMap:WOOD_TEX.normalMap,roughnessMap:WOOD_TEX.roughnessMap,normalScale:new THREE.Vector2(.6,.6)});matWood.envMapIntensity=.55;
 const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metalness:.2});matRoof.envMapIntensity=.9;matRoof.flatShading=true;
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
-const matBase=new THREE.MeshStandardMaterial({color:0x34353a,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.6;
+const matBase=new THREE.MeshStandardMaterial({color:0x9a9a98,roughness:.95,metalness:.02,
+  map:CONC_TEX.map,normalMap:CONC_TEX.normalMap,roughnessMap:CONC_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});matBase.envMapIntensity=.5;
 const matGlass=new THREE.MeshPhysicalMaterial({color:0x0f1820,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.1});matGlass.envMapIntensity=1.15;
 const matGlow=new THREE.MeshStandardMaterial({color:0x241f18,emissive:0xf0c891,emissiveIntensity:.62});
 const matDoor=new THREE.MeshStandardMaterial({color:0x202227,roughness:.5,metalness:.2});
@@ -172,7 +187,8 @@ const matTree=new THREE.MeshStandardMaterial({color:0x18241a,roughness:1,flatSha
 const matTrunk=new THREE.MeshStandardMaterial({color:0x3a2c22,roughness:1});
 
 /* ---------- земля + озеленение (статично) ---------- */
-const grassMat=new THREE.MeshStandardMaterial({color:0x24351f,roughness:1,bumpMap:BUMP_GROUND,bumpScale:.03});grassMat.envMapIntensity=.5;grassMat.bumpMap.repeat.set(40,40);
+const grassMat=new THREE.MeshStandardMaterial({color:0x6a7a52,roughness:1,
+  map:GRASS_TEX.map,normalMap:GRASS_TEX.normalMap,roughnessMap:GRASS_TEX.roughnessMap,normalScale:new THREE.Vector2(.7,.7)});grassMat.envMapIntensity=.4;
 const grass=new THREE.Mesh(new THREE.CircleGeometry(60,64),grassMat);grass.rotation.x=-Math.PI/2;grass.position.y=-.03;grass.receiveShadow=true;scene.add(grass);
 const padMat=new THREE.MeshStandardMaterial({color:0x2c2d28,roughness:.95,bumpMap:BUMP_CONC,bumpScale:.012});padMat.envMapIntensity=.3;
 const pad=new THREE.Mesh(new THREE.CircleGeometry(15,48),padMat);pad.rotation.x=-Math.PI/2;pad.receiveShadow=true;scene.add(pad);
