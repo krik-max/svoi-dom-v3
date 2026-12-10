@@ -288,7 +288,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <section class="hero">
   <div class="hero-l">
     <div class="kicker" data-anim>Частные дома · Тверь и область</div>
-    <h1 data-anim>Построим дом<br>в&nbsp;<span class="geo-rotator" aria-label="Твери, Москве и Подмосковье"><span class="geo-word">Твери</span></span>&nbsp;за<br><span class="it">один сезон</span></h1>
+    <h1 data-anim>Построим дом<br>в&nbsp;<span class="geo-rotator" aria-label="Твери и Подмосковье"><span class="geo-word">Твери</span></span>&nbsp;за<br><span class="it">один сезон</span></h1>
     <p class="lead" data-anim>Дорогие гости. Суеты вам хватает и без нас — названивать и дожимать мы не станем. Мы про уют, честность и спокойную жизнь, а не про гонку за продажами. Поэтому стоимость будущего дома вы можете посчитать прямо здесь, сами, по кнопке ниже — без звонков и обязательств.</p>
     <div class="hero-cta" data-anim>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
@@ -556,7 +556,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 </script>
 <script>
 /* ротатор региона в заголовке */
-(function(){var w=['Твери','Москве','Подмосковье'],i=0,el=document.querySelector('.geo-rotator .geo-word');if(!el)return;var r=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(function(){i=(i+1)%w.length;if(r){el.textContent=w[i];return;}el.classList.add('out');el.addEventListener('animationend',function s(){el.removeEventListener('animationend',s);el.textContent=w[i];el.classList.remove('out');},{once:true});},2600);})();
+(function(){var w=['Твери','Подмосковье'],i=0,el=document.querySelector('.geo-rotator .geo-word');if(!el)return;var r=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(function(){i=(i+1)%w.length;if(r){el.textContent=w[i];return;}el.classList.add('out');el.addEventListener('animationend',function s(){el.removeEventListener('animationend',s);el.textContent=w[i];el.classList.remove('out');},{once:true});},2600);})();
 </script>
 </body>
 </html>
