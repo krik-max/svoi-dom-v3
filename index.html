@@ -163,6 +163,29 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .foot a:hover{color:var(--red)}
 .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:52px;padding-top:24px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px}
 
+/* TRUST */
+.tgrid{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:34px 32px;display:flex;flex-direction:column}
+.tcard .tn{font-family:var(--f-head);font-weight:600;font-size:19px;color:var(--red);letter-spacing:.02em}
+.tcard h3{font-family:var(--f-head);font-weight:600;font-size:23px;line-height:1.08;letter-spacing:-.02em;color:var(--cream);margin:14px 0 18px}
+.tcard ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.tcard li{display:flex;gap:12px;font-size:14.5px;color:var(--tx2);line-height:1.5}
+.tcard li::before{content:"";flex:0 0 auto;width:7px;height:7px;margin-top:8px;background:var(--red);border-radius:2px}
+.tcard li b{color:var(--cream);font-weight:600}
+@media(max-width:1060px){.tgrid{grid-template-columns:1fr}}
+
+/* TEAM */
+.tmgrid{margin-top:58px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tm{display:flex;flex-direction:column}
+.tm .tmimg{position:relative;overflow:hidden;background:var(--s1);border-radius:14px;aspect-ratio:4/5}
+.tm .tmimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--d)}
+.tm:hover .tmimg img{transform:scale(1.04)}
+.tm .tmrole{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-top:20px}
+.tm h3{font-family:var(--f-head);font-weight:600;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--cream);margin:10px 0 8px}
+.tm p{font-size:14px;color:var(--tx2);max-width:34ch}
+@media(max-width:1060px){.tmgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.tmgrid{grid-template-columns:1fr}}
+
 /* custom cursor */
 .cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid rgba(245,243,238,.5);border-radius:999px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:difference}
 .cursor.grow{width:64px;height:64px;background:rgba(245,243,238,.12);border-color:transparent}
@@ -320,12 +343,26 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   <div class="more"><a href="#" class="cta cta-line" data-mag>Все проекты <span class="ar">→</span></a></div>
 </div></section>
 
+<!-- TEAM -->
+<section class="sec tight" id="team"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Команда</div>
+    <h2 data-anim>Люди, которые<br>построят ваш дом</h2>
+    <p class="lead" data-anim>Не безликий подряд. С этими людьми вы на связи от первого выезда на участок до вручения ключей.</p>
+  </div>
+  <div class="tmgrid">
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-kiselev.jpg" alt="Олег Киселёв, директор компании"></div><div class="tmrole">Директор компании</div><h3>Олег Киселёв</h3><p>Отвечает за компанию, проекты и ваше спокойствие на каждом этапе.</p></div>
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-dima.jpg" alt="Дмитрий Свиридов, директор по строительству"></div><div class="tmrole">Директор по строительству</div><h3>Дмитрий Свиридов</h3><p>Держит стройку и бригады на объектах — от фундамента до кровли.</p></div>
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-nastya.jpg" alt="Анастасия Кузьмова, отдел коммуникаций"></div><div class="tmrole">Отдел коммуникаций</div><h3>Анастасия Кузьмова</h3><p>Ведёт вас по смете, договору и документам. Всегда на связи.</p></div>
+  </div>
+</div></section>
+
 <!-- CREAM -->
 <section class="cream"><div class="wrap"><div class="calc">
   <div>
     <div class="kicker" data-anim>Смета онлайн</div>
     <h2 data-anim>Посчитайте свой дом<br>за две минуты</h2>
-    <p data-anim>Выбираете площадь, этажность и материалы — дом собирается на экране, а цена считается вживую. Смету пришлём на почту.</p>
+    <p data-anim>Выбираете площадь, этажность и материалы — дом собирается на экране, а цена считается вживую. Смету можно сразу скачать — без обязательных контактов.</p>
     <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-anim data-mag>Открыть калькулятор <span class="ar">→</span></a>
   </div>
   <div class="steps-min" data-anim>
@@ -334,6 +371,42 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     <div class="smr"><span class="n">03</span><span>Точная цена и смета</span></div>
   </div>
 </div></div></section>
+
+<!-- TRUST -->
+<section class="sec tight" id="trust"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Доверие</div>
+    <h2 data-anim>Почему нам<br>можно доверять</h2>
+    <p class="lead" data-anim>Десять лет на рынке частного строительства в Тверской области. Отвечаем за дом цифрами и документами, а не обещаниями.</p>
+  </div>
+  <div class="tgrid">
+    <div class="tcard" data-anim>
+      <div class="tn">01</div><h3>Деньги под защитой банка</h3>
+      <ul>
+        <li>Аккредитованы в <b>4 банках</b>: Сбербанк, ВТБ, Росбанк, Почта Банк</li>
+        <li><b>Эскроу-счёт</b> — деньги в банке, уходят нам только после сдачи дома</li>
+        <li>Официально <b>ООО «Свой Дом»</b>, работаем с НДС</li>
+      </ul>
+    </div>
+    <div class="tcard" data-anim>
+      <div class="tn">02</div><h3>Всё своё, не перепродажа</h3>
+      <ul>
+        <li>Собственная <b>проектная студия</b></li>
+        <li>Собственные <b>земельные участки</b></li>
+        <li>Своё <b>риэлторское агентство</b></li>
+        <li>Сами берём <b>разрешение на строительство</b></li>
+      </ul>
+    </div>
+    <div class="tcard" data-anim>
+      <div class="tn">03</div><h3>Контроль и прозрачность</h3>
+      <ul>
+        <li><b>15 бригад в штате</b> — не субподряд, отвечаем за качество</li>
+        <li><b>Смету считаете сами</b> онлайн — цена видна до рубля ещё до звонка</li>
+        <li>Поможем с <b>ипотекой</b>: от 5% для IT, семейная, маткапитал</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
 
 <!-- REGIONS -->
 <section class="sec" id="regions"><div class="wrap">
