@@ -84,7 +84,9 @@ header.scr{padding:10px 0}
 .hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,29,.5),transparent 24%)}
 /* стеклянная карточка-линза поверх фото */
 .glasscard{position:absolute;left:34px;bottom:34px;z-index:3;border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:20px}
+.glasscard .gc-tag{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
 .glasscard .gc-v{font-family:var(--f-head);font-weight:600;font-size:30px;color:var(--cream);line-height:1;letter-spacing:-.01em}
+.glasscard .gc-v span{font-size:16px;font-weight:500;color:rgba(245,243,238,.62)}
 .glasscard .gc-l{font-size:12.5px;color:rgba(245,243,238,.7);margin-top:6px}
 .glasscard .gc-btn{width:46px;height:46px;border-radius:999px;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:19px;flex:0 0 auto;transition:.2s var(--d)}
 .glasscard:hover .gc-btn{transform:translateX(3px)}
@@ -300,7 +302,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   <div class="hero-r">
     <img src="images/hero.jpg" alt="Частный дом Свой Дом в лесу">
     <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="glasscard glass glass-refract" data-mag>
-      <div><div class="gc-v">от 49 000 ₽</div><div class="gc-l">за м² · смета онлайн за 2 минуты</div></div>
+      <div><div class="gc-tag">Честная цена за квадрат</div><div class="gc-v">69 000 ₽<span>&thinsp;/&thinsp;м²</span></div><div class="gc-l">считаем из реальной сметы · онлайн за 2 минуты</div></div>
       <div class="gc-btn">→</div>
     </a>
   </div>
