@@ -67,6 +67,11 @@ header.scr{padding:10px 0}
 .hero-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 56px 56px max(40px,calc((100vw - var(--maxw))/2 + 40px))}
 .hero h1{font-family:var(--f-head);font-weight:600;font-size:clamp(44px,5.6vw,88px);line-height:.98;letter-spacing:-.025em;color:var(--cream)}
 .hero h1 .it{color:var(--red);font-weight:700}
+.geo-rotator{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.geo-word{grid-area:1/1;color:inherit;white-space:nowrap;animation:geoIn .5s var(--d) both}
+@keyframes geoIn{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.geo-word.out{animation:geoOut .4s cubic-bezier(.4,0,1,1) both}
+@keyframes geoOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-100%);opacity:0}}
 .hero .kicker{margin-bottom:24px}
 .hero .lead{margin-top:26px;max-width:46ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
@@ -169,8 +174,8 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .tcard .tn{font-family:var(--f-head);font-weight:600;font-size:19px;color:var(--red);letter-spacing:.02em}
 .tcard h3{font-family:var(--f-head);font-weight:600;font-size:23px;line-height:1.08;letter-spacing:-.02em;color:var(--cream);margin:14px 0 18px}
 .tcard ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.tcard li{display:flex;gap:12px;font-size:14.5px;color:var(--tx2);line-height:1.5}
-.tcard li::before{content:"";flex:0 0 auto;width:7px;height:7px;margin-top:8px;background:var(--red);border-radius:2px}
+.tcard li{position:relative;padding-left:19px;font-size:14.5px;color:var(--tx2);line-height:1.5}
+.tcard li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--red);border-radius:2px}
 .tcard li b{color:var(--cream);font-weight:600}
 @media(max-width:1060px){.tgrid{grid-template-columns:1fr}}
 
@@ -187,9 +192,11 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 @media(max-width:680px){.tmgrid{grid-template-columns:1fr}}
 
 /* custom cursor */
-.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid rgba(245,243,238,.5);border-radius:999px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:difference}
-.cursor.grow{width:64px;height:64px;background:rgba(245,243,238,.12);border-color:transparent}
+.cursor{position:fixed;top:0;left:0;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:width .18s var(--d),height .18s var(--d)}
+.cursor svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(245,243,238,.85)) drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.cursor.grow{width:40px;height:40px}
 @media (pointer:coarse){.cursor{display:none}}
+@media (pointer:fine){body{cursor:none}}
 
 /* mobile menu */
 .mmenu{position:fixed;inset:0;z-index:200;background:rgba(23,25,29,.96);backdrop-filter:blur(14px);display:none;flex-direction:column;padding:28px 32px}
@@ -227,7 +234,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgfilter" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.009" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <canvas id="aurora"></canvas>
-<div class="cursor" id="cursor"></div>
+<div class="cursor" id="cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="3.4" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></g></svg></div>
 
 <header id="hdr">
   <div class="wrap"><div class="nav glass">
@@ -263,7 +270,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <section class="hero">
   <div class="hero-l">
     <div class="kicker" data-anim>Частные дома · Тверь и область</div>
-    <h1 data-anim>Строим дом<br>в Твери за<br><span class="it">один сезон</span></h1>
+    <h1 data-anim>Строим дом<br>в <span class="geo-rotator" aria-label="Твери, Москве и Подмосковье"><span class="geo-word">Твери</span></span> за<br><span class="it">один сезон</span></h1>
     <p class="lead" data-anim>Газоблок D500, свои 15&nbsp;бригад, смета зафиксирована в договоре до рубля. 158&nbsp;домов за 10&nbsp;лет — покажем любой на участке.</p>
     <div class="hero-cta" data-anim>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
@@ -521,6 +528,10 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   gsap.utils.toArray('.hero-r img,.step .st-img img,.proj .pimg img').forEach(function(img,i){gsap.from(img,{clipPath:(i%2?'inset(0 0 100% 0)':'inset(0 100% 0 0)'),duration:1.1,ease:'power4.out',scrollTrigger:{trigger:img,start:'top 92%'}});});
   gsap.utils.toArray('.bigstat .v').forEach(function(v){var end=parseInt(v.textContent,10);if(isNaN(end))return;var o={n:0};gsap.to(o,{n:end,duration:1.4,ease:'power2.out',snap:{n:1},scrollTrigger:{trigger:v,start:'top 90%'},onUpdate:function(){v.textContent=Math.round(o.n);}});});
 })();
+</script>
+<script>
+/* ротатор региона в заголовке */
+(function(){var w=['Твери','Москве','Подмосковье'],i=0,el=document.querySelector('.geo-rotator .geo-word');if(!el)return;var r=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(function(){i=(i+1)%w.length;if(r){el.textContent=w[i];return;}el.classList.add('out');el.addEventListener('animationend',function s(){el.removeEventListener('animationend',s);el.textContent=w[i];el.classList.remove('out');},{once:true});},2600);})();
 </script>
 </body>
 </html>
