@@ -166,7 +166,7 @@ const CLAD_TEX=phSet('weathered_planks',1.6,1.6,Math.PI/2);   // тёплые д
 const WOOD_TEX=phSet('wood_planks',1,2.2,Math.PI/2);          // тёплое дерево — вставка
 const PANEL_TEX=phSet('painted_concrete',2.4,2.4,0);          // панель — для графита/светлого
 const CONC_TEX=phSet('painted_concrete',3,1.2,0);             // бетон-цоколь
-const GRASS_TEX=phSet('aerial_grass_rock',26,26,0);
+const GRASS_TEX=phSet('aerial_grass_rock',46,46,0);
 
 /* ---------- материалы ---------- */
 // фасад: «Дерево» = тёплые доски; «Графит»/«Светлый» = нейтральная панель (дерево тинтом не обесцветить)
@@ -185,8 +185,8 @@ const matWood=new THREE.MeshStandardMaterial({color:0x8a6e4a,roughness:.82,metal
   map:WOOD_TEX.map,normalMap:WOOD_TEX.normalMap,roughnessMap:WOOD_TEX.roughnessMap,normalScale:new THREE.Vector2(.6,.6)});matWood.envMapIntensity=.5;
 const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metalness:.2});matRoof.envMapIntensity=.9;matRoof.flatShading=true;
 const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
-const matBase=new THREE.MeshStandardMaterial({color:0x9a9a98,roughness:.95,metalness:.02,
-  map:CONC_TEX.map,normalMap:CONC_TEX.normalMap,roughnessMap:CONC_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});matBase.envMapIntensity=.5;
+const matBase=new THREE.MeshStandardMaterial({color:0x8f8c86,roughness:1,metalness:0,
+  map:CONC_TEX.map,normalMap:CONC_TEX.normalMap,roughnessMap:CONC_TEX.roughnessMap,normalScale:new THREE.Vector2(.4,.4)});matBase.envMapIntensity=.25;
 const matGlass=new THREE.MeshPhysicalMaterial({color:0x0f1820,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.1});matGlass.envMapIntensity=1.15;
 const matGlow=new THREE.MeshStandardMaterial({color:0x241f18,emissive:0xf0c891,emissiveIntensity:.62});
 const matDoor=new THREE.MeshStandardMaterial({color:0x202227,roughness:.5,metalness:.2});
@@ -194,8 +194,8 @@ const matTree=new THREE.MeshStandardMaterial({color:0x18241a,roughness:1,flatSha
 const matTrunk=new THREE.MeshStandardMaterial({color:0x3a2c22,roughness:1});
 
 /* ---------- земля + озеленение (статично) ---------- */
-const grassMat=new THREE.MeshStandardMaterial({color:0x6a7a52,roughness:1,
-  map:GRASS_TEX.map,normalMap:GRASS_TEX.normalMap,roughnessMap:GRASS_TEX.roughnessMap,normalScale:new THREE.Vector2(.7,.7)});grassMat.envMapIntensity=.4;
+const grassMat=new THREE.MeshStandardMaterial({color:0x56683f,roughness:1,
+  map:GRASS_TEX.map,normalMap:GRASS_TEX.normalMap,roughnessMap:GRASS_TEX.roughnessMap,normalScale:new THREE.Vector2(.5,.5)});grassMat.envMapIntensity=.35;
 const grass=new THREE.Mesh(new THREE.CircleGeometry(60,64),grassMat);grass.rotation.x=-Math.PI/2;grass.position.y=-.03;grass.receiveShadow=true;scene.add(grass);
 const padMat=new THREE.MeshStandardMaterial({color:0x2c2d28,roughness:.95,bumpMap:BUMP_CONC,bumpScale:.012});padMat.envMapIntensity=.3;
 const pad=new THREE.Mesh(new THREE.CircleGeometry(15,48),padMat);pad.rotation.x=-Math.PI/2;pad.receiveShadow=true;scene.add(pad);
