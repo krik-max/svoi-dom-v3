@@ -124,12 +124,12 @@ function applyEnv(tex,asBg){
   tex.mapping=THREE.EquirectangularReflectionMapping;
   const env=pmrem.fromEquirectangular(tex).texture;
   scene.environment=env;
-  if(asBg){scene.background=env;scene.backgroundBlurriness=0.42;scene.backgroundIntensity=0.85;}
+  if(asBg){scene.background=env;scene.backgroundBlurriness=0.55;scene.backgroundIntensity=0.8;}
   tex.dispose();
 }
 applyEnv(duskGradTex(),false); // фолбэк сразу
 new RGBELoader().setDataType(THREE.HalfFloatType).load(
-  'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/belfast_sunset_puresky_1k.hdr',
+  'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/venice_sunset_1k.hdr',
   (hdr)=>{applyEnv(hdr,true);HDRI_OK=true;tuneLightsForHDRI();},
   undefined,
   ()=>{console.warn('HDRI не загрузился — остаётся градиент');}
@@ -273,7 +273,7 @@ let composer=null,bloom=null;
 try{
   composer=new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene,camera));
-  bloom=new UnrealBloomPass(new THREE.Vector2(16,9),0.34,0.5,0.92); // strength, radius, threshold — мягкий, только яркие окна
+  bloom=new UnrealBloomPass(new THREE.Vector2(16,9),0.36,0.5,0.86); // strength, radius, threshold — мягкий, тёплые окна
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
   composer.addPass(new SMAAPass());
