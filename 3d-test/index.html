@@ -99,7 +99,7 @@ const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(2,devicePixelRatio));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x1b2030,46,135);
@@ -108,8 +108,8 @@ scene.fog=new THREE.Fog(0x1b2030,46,135);
 function duskEnv(){
   const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,0,512);
-  g.addColorStop(0,'#14203a');g.addColorStop(.46,'#394063');g.addColorStop(.55,'#8a6f7e');
-  g.addColorStop(.63,'#d49a66');g.addColorStop(.70,'#eab06a');g.addColorStop(.78,'#3b2c28');g.addColorStop(1,'#121318');
+  g.addColorStop(0,'#2a3a5e');g.addColorStop(.46,'#5a6690');g.addColorStop(.55,'#b593a0');
+  g.addColorStop(.63,'#edb27f');g.addColorStop(.70,'#ffc98a');g.addColorStop(.78,'#5a4740');g.addColorStop(1,'#20222a');
   x.fillStyle=g;x.fillRect(0,0,1024,512);
   const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;tex.colorSpace=THREE.SRGBColorSpace;
   const pm=new THREE.PMREMGenerator(renderer);const env=pm.fromEquirectangular(tex).texture;pm.dispose();tex.dispose();return env;
@@ -124,32 +124,33 @@ controls.minDistance=14;controls.maxDistance=52;controls.minPolarAngle=.5;contro
 controls.autoRotate=true;controls.autoRotateSpeed=.5;controls.target.set(0,2.6,0);
 
 /* ---------- свет (dusk) ---------- */
-scene.add(new THREE.HemisphereLight(0x3a4866,0x141009,0.5));
-const sun=new THREE.DirectionalLight(0xffd39a,2.4);
-sun.position.set(-16,13,18);sun.castShadow=true;
+scene.add(new THREE.HemisphereLight(0x6a7ba0,0x20160e,0.9));
+const sun=new THREE.DirectionalLight(0xffd8a6,3.1);
+sun.position.set(-14,15,20);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=1;sun.shadow.camera.far=90;
 sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;
 sun.shadow.bias=-0.0003;sun.shadow.normalBias=0.02;scene.add(sun);
-const back=new THREE.DirectionalLight(0x6f86c9,0.5);back.position.set(12,8,-16);scene.add(back);
+const back=new THREE.DirectionalLight(0x7f93d0,0.7);back.position.set(12,8,-16);scene.add(back);
+const fill=new THREE.DirectionalLight(0xffe9d0,0.6);fill.position.set(7,6,22);scene.add(fill);
 
 /* ---------- материалы ---------- */
-const FACADE={graphite:0x33363b, wood:0x8a5e38, white:0xdcd6c9};
+const FACADE={graphite:0x3a3e44, wood:0x7a5836, white:0xdcd6c9};
 function claddingMat(col){
-  const m=new THREE.MeshStandardMaterial({color:col,roughness:.66,metalness:.02,bumpMap:BUMP_PLANK,bumpScale:.012});
-  m.envMapIntensity=.55;return m;
+  const m=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.02,bumpMap:BUMP_PLANK,bumpScale:.012});
+  m.envMapIntensity=.95;return m;
 }
-const matWood=new THREE.MeshStandardMaterial({color:0x8a5a30,roughness:.6,metalness:0,bumpMap:BUMP_PLANK,bumpScale:.02});matWood.envMapIntensity=.5;
-const matRoof=new THREE.MeshStandardMaterial({color:0x141518,roughness:.5,metalness:.18});matRoof.envMapIntensity=.6;matRoof.flatShading=true;
-const matFrame=new THREE.MeshStandardMaterial({color:0x14151a,roughness:.45,metalness:.35});matFrame.envMapIntensity=.7;
-const matBase=new THREE.MeshStandardMaterial({color:0x303134,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.4;
-const matGlass=new THREE.MeshPhysicalMaterial({color:0x0d141b,roughness:.06,metalness:0,clearcoat:1,clearcoatRoughness:.08});matGlass.envMapIntensity=1.6;
-const matGlow=new THREE.MeshStandardMaterial({color:0x40372a,emissive:0xffa74c,emissiveIntensity:1.35});
+const matWood=new THREE.MeshStandardMaterial({color:0x6b4f33,roughness:.62,metalness:0,bumpMap:BUMP_PLANK,bumpScale:.02});matWood.envMapIntensity=.7;
+const matRoof=new THREE.MeshStandardMaterial({color:0x17181c,roughness:.5,metalness:.2});matRoof.envMapIntensity=.9;matRoof.flatShading=true;
+const matFrame=new THREE.MeshStandardMaterial({color:0x15161b,roughness:.45,metalness:.35});matFrame.envMapIntensity=.9;
+const matBase=new THREE.MeshStandardMaterial({color:0x34353a,roughness:.9,metalness:.02,bumpMap:BUMP_CONC,bumpScale:.01});matBase.envMapIntensity=.6;
+const matGlass=new THREE.MeshPhysicalMaterial({color:0x0f1820,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.1});matGlass.envMapIntensity=1.15;
+const matGlow=new THREE.MeshStandardMaterial({color:0x2a2620,emissive:0xffc488,emissiveIntensity:.5});
 const matDoor=new THREE.MeshStandardMaterial({color:0x202227,roughness:.5,metalness:.2});
-const matTree=new THREE.MeshStandardMaterial({color:0x223a22,roughness:1,flatShading:true});matTree.envMapIntensity=.3;
+const matTree=new THREE.MeshStandardMaterial({color:0x18241a,roughness:1,flatShading:true});matTree.envMapIntensity=.12;
 const matTrunk=new THREE.MeshStandardMaterial({color:0x3a2c22,roughness:1});
 
 /* ---------- земля + озеленение (статично) ---------- */
-const grassMat=new THREE.MeshStandardMaterial({color:0x1b2a1a,roughness:1,bumpMap:BUMP_GROUND,bumpScale:.03});grassMat.envMapIntensity=.3;grassMat.bumpMap.repeat.set(40,40);
+const grassMat=new THREE.MeshStandardMaterial({color:0x24351f,roughness:1,bumpMap:BUMP_GROUND,bumpScale:.03});grassMat.envMapIntensity=.5;grassMat.bumpMap.repeat.set(40,40);
 const grass=new THREE.Mesh(new THREE.CircleGeometry(60,64),grassMat);grass.rotation.x=-Math.PI/2;grass.position.y=-.03;grass.receiveShadow=true;scene.add(grass);
 const padMat=new THREE.MeshStandardMaterial({color:0x2c2d28,roughness:.95,bumpMap:BUMP_CONC,bumpScale:.012});padMat.envMapIntensity=.3;
 const pad=new THREE.Mesh(new THREE.CircleGeometry(15,48),padMat);pad.rotation.x=-Math.PI/2;pad.receiveShadow=true;scene.add(pad);
@@ -157,9 +158,9 @@ function conifer(x,z,s){const g=new THREE.Group();
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.18*s,1*s,6),matTrunk);tr.position.y=.5*s;tr.castShadow=true;g.add(tr);
   [[1.6,1.7],[1.15,2.8],[.72,3.7]].forEach(([r,y])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r*s,1.8*s,8),matTree);c.position.y=y*s;c.castShadow=true;g.add(c);});
   g.position.set(x,0,z);scene.add(g);}
-conifer(-15,-11,1.5);conifer(16,-14,1.9);conifer(14,10,1.2);conifer(-14,11,1.35);conifer(-22,2,1.6);conifer(21,-2,1.4);
+conifer(-20,-15,1.8);conifer(21,-18,2.2);conifer(24,-6,1.9);conifer(-23,-6,1.7);conifer(-25,7,1.8);conifer(25,9,1.6);conifer(18,17,1.4);conifer(-18,18,1.5);
 /* тёплые споты от окон (без теней) */
-for(const p of [[0,2.3,9],[-6,2.3,7]]){const l=new THREE.PointLight(0xffa64a,.5,26,2);l.position.set(...p);scene.add(l);}
+for(const p of [[0,2.3,9],[-6,2.3,7]]){const l=new THREE.PointLight(0xffb266,.28,22,2);l.position.set(...p);scene.add(l);}
 
 /* ---------- параметрический дом ---------- */
 let houseGroup=null;
