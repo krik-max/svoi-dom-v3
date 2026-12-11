@@ -30,7 +30,7 @@
 :root{
   --bg:#17191D;--s1:#1E2126;--s2:#262A30;--s3:#2F343B;
   --cream:#F5F3EE;
-  --tx:rgba(245,243,238,.93);--tx2:rgba(245,243,238,.55);--tx3:rgba(245,243,238,.52);
+  --tx:rgba(245,243,238,.93);--tx2:rgba(245,243,238,.68);--tx3:rgba(245,243,238,.6);
   --line:rgba(245,243,238,.12);--line-soft:rgba(245,243,238,.07);
   --red:#D13A20;--red-dk:#A62A14; /* чуть ярче на тёмном */
   --d:cubic-bezier(.22,.61,.36,1);
@@ -258,7 +258,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .cursor svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(245,243,238,.85)) drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .cursor.grow{width:40px;height:40px}
 @media (pointer:coarse){.cursor{display:none}}
-@media (pointer:fine){body{cursor:none}}
+
 
 /* mobile menu */
 .mmenu{position:fixed;inset:0;z-index:200;background:rgba(23,25,29,.96);backdrop-filter:blur(14px);display:none;flex-direction:column;padding:28px 32px}
@@ -295,8 +295,6 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <!-- SVG фильтр преломления (Chromium) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgfilter" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.009" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<canvas id="aurora"></canvas>
-<div class="cursor" id="cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="#D13A20" stroke-width="2"/></svg></div>
 
 <header id="hdr">
   <div class="wrap"><div class="nav glass">
@@ -305,6 +303,8 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     </a>
     <nav class="nlinks">
       <a href="#projects">Проекты</a>
+      <a href="#raboti">Работы</a>
+      <a href="#otzivy">Отзывы</a>
       <a href="#how">Как строим</a>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a>
       <a href="#ipoteka">Ипотека</a>
@@ -322,6 +322,8 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <div class="mmenu" id="mmenu">
   <div class="mtop"><span style="font-family:var(--f-head);font-weight:600;font-size:22px;color:var(--cream)">Свой Дом</span><button class="burger" id="mclose" aria-label="Закрыть">✕</button></div>
   <a href="#projects">Проекты</a>
+  <a href="#raboti">Работы</a>
+  <a href="#otzivy">Отзывы</a>
   <a href="#how">Как строим</a>
   <a href="#ipoteka">Ипотека</a>
   <a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a>
@@ -342,8 +344,8 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <section class="hero">
   <div class="hero-l">
     <div class="kicker" data-anim>Частные дома · Тверь и область</div>
-    <h1 data-anim>Построим дом<br>в&nbsp;<span class="geo-rotator" aria-label="Твери и Подмосковье"><span class="geo-word">Твери</span></span>&nbsp;за<br><span class="it">один сезон</span></h1>
-    <p class="lead" data-anim>Дорогие гости. Суеты вам хватает и без нас — названивать и дожимать мы не станем. Мы про уют, честность и спокойную жизнь, а не про гонку за продажами. Поэтому стоимость будущего дома вы можете посчитать прямо здесь, сами, по кнопке ниже — без звонков и обязательств.</p>
+    <h1 data-anim>Построим дом<br>в&nbsp;Твери и&nbsp;Подмосковье<br><span class="it">за один сезон</span></h1>
+    <p class="lead" data-anim>Смета зафиксирована в договоре, коробка под крышу за 60 дней, гарантия 5 лет. Посчитайте стоимость своего дома онлайн за 2 минуты — сами, без звонков и обязательств. Захотите обсудить — напишете первыми.</p>
     <div class="hero-cta" data-anim>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=hero" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
       <a href="#projects" class="cta cta-line" data-mag>Смотреть проекты</a>
@@ -355,7 +357,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     </div>
   </div>
   <div class="hero-r">
-    <img src="images/hero.jpg" alt="Частный дом Свой Дом в лесу">
+    <img src="images/proj-monako.jpg?v=3" alt="Двухэтажный дом из натурального камня — проект Свой Дом">
     <a href="https://krik-max.github.io/svoi-dom-kalkulyator/" class="glasscard glass glass-refract" data-mag>
       <div><div class="gc-tag">Честная цена за квадрат</div><div class="gc-v">69 000 ₽<span>&thinsp;/&thinsp;м²</span></div><div class="gc-l">считаем из реальной сметы · онлайн за 2 минуты</div></div>
       <div class="gc-btn">→</div>
@@ -370,12 +372,114 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
     <div class="l">домов построено за 10 лет в Твери и Подмосковье</div>
   </div>
   <div class="utp-list">
-    <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg></span><div class="utx"><b>Эскроу-счёт</b><span>Деньги лежат в банке и уходят нам только после сдачи дома</span></div></div>
+    <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg></span><div class="utx"><b>Оплата по этапам</b><span>Платите за принятый этап, а не вперёд — пока дом не готов, деньги защищены</span></div></div>
     <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M13 3v5h5"/><path d="M9 13h6M9 16.5h6"/></g></svg></span><div class="utx"><b>Смета в договоре</b><span>Фиксируем цену до рубля — она не растёт по ходу стройки</span></div></div>
     <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M3 17h18"/><path d="M10 9V6h4v3"/></g></svg></span><div class="utx"><b>15 бригад в штате</b><span>Строим сами, не субподряд — отвечаем за каждый шов</span></div></div>
     <div class="ui" data-anim><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#D13A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.5-3 7.5-7 8.7-4-1.2-7-4.2-7-8.7V5.5z"/><path d="M9 11.5l2 2 4-4"/></g></svg></span><div class="utx"><b>5 лет гарантии</b><span>Документально на дом, с фотоотчётом по каждому этапу</span></div></div>
   </div>
 </div></div></div>
+
+<!-- PROJECTS -->
+<section class="sec tight" id="projects"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Проекты</div>
+    <h2 data-anim>Проекты домов,<br>по которым строим</h2>
+    <p class="sub" data-anim>Готовые проекты для Твери и области — от компактного каркасника до двухэтажного дома для большой семьи. Любой адаптируем под ваш участок и бюджет. <a href="proekty/" style="color:var(--red);font-weight:600;white-space:nowrap">Все проекты с планировками →</a></p>
+  </div>
+  <div class="pgrid">
+    <a href="proekty/monako/" class="proj wide" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-monako.jpg?v=3" alt="Проект Монако — двухэтажный дом 127 м² с фасадом из натурального камня" loading="lazy"></div>
+      <div class="pinfo"><div><h3>Монако</h3><div class="pmeta">127 м² · 2 этажа · 4 спальни · фасад из камня</div></div><div class="pprice"><div class="v">от 8,26 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/versal/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-versal.jpg?v=3" alt="Проект Версаль — одноэтажный дом 101 м² со светлой штукатуркой и большой террасой" loading="lazy"></div>
+      <div class="pinfo"><div><h3>Версаль</h3><div class="pmeta">101 м² · 1 этаж · 3 спальни · большая терраса</div></div><div class="pprice"><div class="v">от 6,57 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/leman/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-leman.jpg?v=3" alt="Проект Леман — одноэтажный дом 95 м² со светлой штукатуркой и террасой" loading="lazy"></div>
+      <div class="pinfo"><div><h3>Леман</h3><div class="pmeta">95 м² · 1 этаж · 3 спальни · большая терраса</div></div><div class="pprice"><div class="v">от 5,99 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/pollen/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-pollen.jpg?v=3" alt="Проект Поллен — двухэтажный дом 109 м² со светлой штукатуркой и портиком на колоннах" loading="lazy"></div>
+      <div class="pinfo"><div><h3>Поллен</h3><div class="pmeta">109 м² · 2 этажа · 4 спальни · портик, колонны</div></div><div class="pprice"><div class="v">от 6,96 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/sdk1/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk1.jpg?v=3" alt="Проект СДК-1 — двухэтажный каркасный дом 118 м² в стиле барнхаус" loading="lazy"></div>
+      <div class="pinfo"><div><h3>СДК-1</h3><div class="pmeta">118 м² · 2 этажа · 4 спальни · каркас</div></div><div class="pprice"><div class="v">от 6,15 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/sdk2/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk2.jpg?v=4" alt="Проект СДК-2 — компактный каркасный дом 63 м² в стиле барн" loading="lazy"></div>
+      <div class="pinfo"><div><h3>СДК-2</h3><div class="pmeta">63 м² · 1 этаж · 2 спальни · барн-стиль</div></div><div class="pprice"><div class="v">от 4,10 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="proekty/sdk3/" class="proj" data-anim data-mag>
+      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk3.jpg?v=4" alt="Проект СДК-3 — одноэтажный каркасный дом 106 м² с высоким потолком" loading="lazy"></div>
+      <div class="pinfo"><div><h3>СДК-3</h3><div class="pmeta">106 м² · 1 этаж · 3 спальни · каркас</div></div><div class="pprice"><div class="v">от 6,89 млн ₽</div><div class="t">цена фиксируется в договоре</div></div></div>
+    </a>
+    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=projects-cta" class="proj pcta" data-anim data-mag>
+      <div class="pcta-in"><div class="pcta-k">Свой проект</div><h3>Не нашли свой?</h3><p>Соберите дом по своим параметрам и получите смету за 2 минуты — без звонков.</p><span class="cl">Открыть смету <span class="ar">→</span></span></div>
+    </a>
+  </div>
+</div></section>
+
+<!-- CREAM -->
+<section class="cream"><div class="wrap"><div class="calc">
+  <div>
+    <div class="kicker" data-anim>Смета онлайн</div>
+    <h2 data-anim>Посчитайте свой дом<br>за две минуты</h2>
+    <p data-anim>Выбираете площадь, этажность и материалы — дом собирается на экране, а цена считается вживую. Смету можно сразу скачать — без обязательных контактов.</p>
+    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=cream" class="cta cta-red" data-anim data-mag>Открыть калькулятор <span class="ar">→</span></a>
+  </div>
+  <div class="steps-min" data-anim>
+    <div class="smr"><span class="n">01</span><span>Простые параметры дома</span></div>
+    <div class="smr"><span class="n">02</span><span>Дом строится на экране</span></div>
+    <div class="smr"><span class="n">03</span><span>Точная цена и смета</span></div>
+  </div>
+</div></div></section>
+
+<!-- РАБОТЫ -->
+<section class="sec tight" id="raboti"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Наши работы</div>
+    <h2 data-anim>Дома, которые мы<br>уже построили</h2>
+    <p class="sub" data-anim>Не визуализации &mdash; реальные дома, сданные в Твери, области и Подмосковье.</p>
+  </div>
+  <div class="works">
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-1.jpg" alt="Построенный двухэтажный дом из серого кирпича с панорамными окнами, СНТ Крона" loading="lazy"></div><div class="wloc">СНТ «Крона» · 2023 · 2 этажа, кирпич</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-2.jpg" alt="Одноэтажный дом из тёмного кирпича, деревня Сакулино" loading="lazy"></div><div class="wloc">д. Сакулино · 2023 · одноэтажный, кирпич</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-3.jpg" alt="Двухэтажный дом из тёмно-коричневого кирпича зимой, Сакулино" loading="lazy"></div><div class="wloc">д. Сакулино · 2023 · 2 этажа, кирпич</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-4.jpg" alt="Двухэтажный дом из бордового кирпича с крыльцом, проект Неаполь" loading="lazy"></div><div class="wloc">д. Сакулино · 2022 · проект «Неаполь»</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-5.jpg" alt="Одноэтажный дом с фасадом из камня и карпортом, деревня Савино" loading="lazy"></div><div class="wloc">д. Савино · 2023 · одноэтажный</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-6.jpg" alt="Одноэтажный дом из красного кирпича с панорамным окном, Черногубово" loading="lazy"></div><div class="wloc">д. Черногубово · 2023 · одноэтажный</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-7.jpg" alt="Одноэтажный кирпичный дом в снегу, деревня Черногубово" loading="lazy"></div><div class="wloc">д. Черногубово · 2023 · одноэтажный</div></div>
+    <div class="work" data-anim><div class="wimg"><span class="wtag">Построен</span><img src="images/work-8.jpg" alt="Двухэтажный дом с мансардой за забором, проект Турин, Сакулино" loading="lazy"></div><div class="wloc">д. Сакулино · 2021 · проект «Турин»</div></div>
+  </div>
+  <p class="sub" data-anim style="margin-top:28px">Это реальные объекты в Тверской области. Хотите так же — <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=raboti" style="color:var(--red);font-weight:600">посчитайте свой дом за 2 минуты →</a></p>
+</div></section>
+
+<!-- ОТЗЫВЫ -->
+<section class="sec tight secA" id="otzivy"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Отзывы</div>
+    <h2 data-anim>Что говорят те,<br>кому мы построили дом</h2>
+    <div class="rev-top" data-anim>
+      <div class="rev-score"><b>4,6</b><div><div class="stars">★★★★★</div><span>24 оценки · 11 отзывов на Яндекс.Картах</span></div></div>
+      <p class="sub" style="margin:0;max-width:34ch">Честный рейтинг с живыми отзывами — не вычищенная витрина. Читайте и решайте сами.</p>
+    </div>
+  </div>
+  <div class="revs">
+    <div class="rev" data-anim><div class="rstars">★★★★★</div><p class="rq">«Выбрали по совету друзей. Посетили офис, посмотрели их готовые дома, заключили договор. Сотрудники помогли выбрать планировку и проект с учётом наших пожеланий. Между договором и началом стройки прошло меньше месяца. Связь с руководством постоянная и быстрая. Всем довольны.»</p><div class="rfoot"><div class="rav">Н</div><div><div class="rn">Никита С.</div><div class="rd">26 декабря 2023</div></div></div></div>
+    <div class="rev" data-anim><div class="rstars">★★★★★</div><p class="rq">«Оперативно разработали проект под мои требования, согласовали материалы, смету, решили вопросы с ипотекой. Осенью залили фундамент, весной начали стройку. Сотрудники всегда на связи. Летом 2024 дом уже построен и сдан! Рекомендую!»</p><div class="rfoot"><div class="rav">А</div><div><div class="rn">Алексей Кострюков</div><div class="rd">5 ноября 2024</div></div></div></div>
+    <div class="rev" data-anim><div class="rstars">★★★★★</div><p class="rq">«Смотрели готовые дома — понравились планировки, качество и технические решения. Фирма аккредитована в Домклик, помогают с выбором участка, быстро реагируют на вопросы. За 8 месяцев дом готов. Рекомендую!»</p><div class="rfoot"><div class="rav">Г</div><div><div class="rn">Галина К.</div><div class="rd">1 ноября 2024</div></div></div></div>
+    <div class="rev" data-anim><div class="rstars">★★★★★</div><p class="rq">«Спасибо за то, что помогли осуществить нашу мечту. Знакомые у них строили — мы видели живой пример. Помогли выйти на ипотеку и разработали проект под наши пожелания. Стройку начали сразу, дом сдали в оговоренные сроки. Смело рекомендуем.»</p><div class="rfoot"><div class="rav">К</div><div><div class="rn">Кирилл Б.</div><div class="rd">16 января 2024</div></div></div></div>
+    <div class="rev" data-anim><div class="rstars">★★★★★</div><p class="rq">«Спасибо за профессионализм и тонкий подход! Вели за ручку на протяжении всего сотрудничества, на все вопросы давали развёрнутые ответы.»</p><div class="rfoot"><div class="rav">Д</div><div><div class="rn">Диана Т.</div><div class="rd">1 ноября 2024</div></div></div></div>
+  </div>
+  <div class="vrevs">
+    <div class="vrev" data-anim><div class="vp">▶</div><b>Видео-отзыв</b><span style="font-size:12px">Скоро добавим</span></div>
+    <div class="vrev" data-anim><div class="vp">▶</div><b>Видео-отзыв</b><span style="font-size:12px">Скоро добавим</span></div>
+    <div class="vrev" data-anim><div class="vp">▶</div><b>Видео-отзыв</b><span style="font-size:12px">Скоро добавим</span></div>
+  </div>
+  <a class="cta cta-line revall" data-anim href="https://yandex.ru/maps/org/svoy_dom_69/115804603541/reviews/" target="_blank" rel="noopener">Смотреть все отзывы на Яндекс.Картах <span class="ar">→</span></a>
+</div></section>
 
 <!-- HOW -->
 <section class="sec" id="how"><div class="wrap">
@@ -404,78 +508,6 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   </div>
 </div></section>
 
-<!-- PROJECTS -->
-<section class="sec tight" id="projects"><div class="wrap">
-  <div class="sec-head">
-    <div class="kicker" data-anim>Проекты</div>
-    <h2 data-anim>Проекты домов,<br>по которым строим</h2>
-    <p class="sub" data-anim>Готовые проекты для Твери и области — от компактного каркасника до двухэтажного дома для большой семьи. Любой адаптируем под ваш участок и бюджет. <a href="proekty/" style="color:var(--red);font-weight:600;white-space:nowrap">Все проекты с планировками →</a></p>
-  </div>
-  <div class="pgrid">
-    <a href="proekty/monako/" class="proj wide" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-monako.jpg?v=3" alt="Проект Монако — двухэтажный дом 127 м² с фасадом из натурального камня" loading="lazy"></div>
-      <div class="pinfo"><div><h3>Монако</h3><div class="pmeta">127 м² · 2 этажа · 4 спальни · фасад из камня</div></div><div class="pprice"><div class="v">от 8,26 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/versal/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-versal.jpg?v=3" alt="Проект Версаль — одноэтажный дом 101 м² со светлой штукатуркой и большой террасой" loading="lazy"></div>
-      <div class="pinfo"><div><h3>Версаль</h3><div class="pmeta">101 м² · 1 этаж · 3 спальни · большая терраса</div></div><div class="pprice"><div class="v">от 6,57 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/leman/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-leman.jpg?v=3" alt="Проект Леман — одноэтажный дом 95 м² со светлой штукатуркой и террасой" loading="lazy"></div>
-      <div class="pinfo"><div><h3>Леман</h3><div class="pmeta">95 м² · 1 этаж · 3 спальни · большая терраса</div></div><div class="pprice"><div class="v">от 5,99 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/pollen/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-pollen.jpg?v=3" alt="Проект Поллен — двухэтажный дом 109 м² со светлой штукатуркой и портиком на колоннах" loading="lazy"></div>
-      <div class="pinfo"><div><h3>Поллен</h3><div class="pmeta">109 м² · 2 этажа · 4 спальни · портик, колонны</div></div><div class="pprice"><div class="v">от 6,96 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/sdk1/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk1.jpg?v=3" alt="Проект СДК-1 — двухэтажный каркасный дом 118 м² в стиле барнхаус" loading="lazy"></div>
-      <div class="pinfo"><div><h3>СДК-1</h3><div class="pmeta">118 м² · 2 этажа · 4 спальни · каркас</div></div><div class="pprice"><div class="v">от 6,15 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/sdk2/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk2.jpg?v=4" alt="Проект СДК-2 — компактный каркасный дом 63 м² в стиле барн" loading="lazy"></div>
-      <div class="pinfo"><div><h3>СДК-2</h3><div class="pmeta">63 м² · 1 этаж · 2 спальни · барн-стиль</div></div><div class="pprice"><div class="v">от 4,10 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="proekty/sdk3/" class="proj" data-anim data-mag>
-      <div class="pimg"><span class="vlabel glass">Визуализация проекта</span><img src="images/proj-sdk3.jpg?v=4" alt="Проект СДК-3 — одноэтажный каркасный дом 106 м² с высоким потолком" loading="lazy"></div>
-      <div class="pinfo"><div><h3>СДК-3</h3><div class="pmeta">106 м² · 1 этаж · 3 спальни · каркас</div></div><div class="pprice"><div class="v">от 6,89 млн ₽</div><div class="t">уточнить в смете</div></div></div>
-    </a>
-    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=projects-cta" class="proj pcta" data-anim data-mag>
-      <div class="pcta-in"><div class="pcta-k">Свой проект</div><h3>Не нашли свой?</h3><p>Соберите дом по своим параметрам и получите смету за 2 минуты — без звонков.</p><span class="cl">Открыть смету <span class="ar">→</span></span></div>
-    </a>
-  </div>
-</div></section>
-
-<!-- TEAM -->
-<section class="sec tight" id="team"><div class="wrap">
-  <div class="sec-head">
-    <div class="kicker" data-anim>Команда</div>
-    <h2 data-anim>Люди, которые<br>построят ваш дом</h2>
-    <p class="lead" data-anim>Не безликий подряд. С этими людьми вы на связи от первого выезда на участок до вручения ключей.</p>
-  </div>
-  <div class="tmgrid">
-    <div class="tm" data-anim><div class="tmimg"><img src="images/team-kiselev.jpg" alt="Олег Киселёв, директор компании" loading="lazy"></div><div class="tmrole">Директор компании</div><h3>Олег Киселёв</h3><p>Отвечает за компанию, проекты и ваше спокойствие на каждом этапе.</p></div>
-    <div class="tm" data-anim><div class="tmimg"><img src="images/team-dima.jpg" alt="Дмитрий Свиридов, директор по строительству" loading="lazy"></div><div class="tmrole">Директор по строительству</div><h3>Дмитрий Свиридов</h3><p>Держит стройку и бригады на объектах — от фундамента до кровли.</p></div>
-    <div class="tm" data-anim><div class="tmimg"><img src="images/team-nastya.jpg" alt="Анастасия Кузьмова, отдел коммуникаций" loading="lazy"></div><div class="tmrole">Отдел коммуникаций</div><h3>Анастасия Кузьмова</h3><p>Ведёт вас по смете, договору и документам. Всегда на связи.</p></div>
-  </div>
-  <p class="tmmore" data-anim>В команде также Никита Смирнов, Николай Семёнов и Елена Ефанова — проектная студия и прорабы на объектах. Познакомитесь с ними по ходу работы.</p>
-</div></section>
-
-<!-- CREAM -->
-<section class="cream"><div class="wrap"><div class="calc">
-  <div>
-    <div class="kicker" data-anim>Смета онлайн</div>
-    <h2 data-anim>Посчитайте свой дом<br>за две минуты</h2>
-    <p data-anim>Выбираете площадь, этажность и материалы — дом собирается на экране, а цена считается вживую. Смету можно сразу скачать — без обязательных контактов.</p>
-    <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=cream" class="cta cta-red" data-anim data-mag>Открыть калькулятор <span class="ar">→</span></a>
-  </div>
-  <div class="steps-min" data-anim>
-    <div class="smr"><span class="n">01</span><span>Простые параметры дома</span></div>
-    <div class="smr"><span class="n">02</span><span>Дом строится на экране</span></div>
-    <div class="smr"><span class="n">03</span><span>Точная цена и смета</span></div>
-  </div>
-</div></div></section>
-
 <!-- TRUST -->
 <section class="sec tight" id="trust"><div class="wrap">
   <div class="sec-head">
@@ -488,8 +520,8 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       <div class="tn">01</div><h3>Деньги под защитой банка</h3>
       <ul>
         <li>Аккредитованы в <b>4 банках</b>: Сбербанк, ВТБ, Росбанк, Почта Банк</li>
-        <li><b>Эскроу-счёт</b> — деньги в банке, уходят нам только после сдачи дома</li>
-        <li>Официально <b>ООО «Свой Дом»</b>, работаем с НДС</li>
+        <li><b>Оплата по этапам</b> — платите за принятый этап, деньги под защитой банка</li>
+        <li>Официально <b>ООО «Свой Дом»</b>, ИНН 6952318687, работаем с НДС</li>
       </ul>
     </div>
     <div class="tcard" data-anim>
@@ -510,6 +542,21 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       </ul>
     </div>
   </div>
+</div></section>
+
+<!-- TEAM -->
+<section class="sec tight" id="team"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Команда</div>
+    <h2 data-anim>Люди, которые<br>построят ваш дом</h2>
+    <p class="lead" data-anim>Не безликий подряд. С этими людьми вы на связи от первого выезда на участок до вручения ключей.</p>
+  </div>
+  <div class="tmgrid">
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-kiselev.jpg" alt="Олег Киселёв, директор компании" loading="lazy"></div><div class="tmrole">Директор компании</div><h3>Олег Киселёв</h3><p>Отвечает за компанию, проекты и ваше спокойствие на каждом этапе.</p></div>
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-dima.jpg" alt="Дмитрий Свиридов, директор по строительству" loading="lazy"></div><div class="tmrole">Директор по строительству</div><h3>Дмитрий Свиридов</h3><p>Держит стройку и бригады на объектах — от фундамента до кровли.</p></div>
+    <div class="tm" data-anim><div class="tmimg"><img src="images/team-nastya.jpg" alt="Анастасия Кузьмова, отдел коммуникаций" loading="lazy"></div><div class="tmrole">Отдел коммуникаций</div><h3>Анастасия Кузьмова</h3><p>Ведёт вас по смете, договору и документам. Всегда на связи.</p></div>
+  </div>
+  <p class="tmmore" data-anim>В команде также Никита Смирнов, Николай Семёнов и Елена Ефанова — проектная студия и прорабы на объектах. Познакомитесь с ними по ходу работы.</p>
 </div></section>
 
 <!-- REGIONS -->
@@ -567,6 +614,53 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 .cmap iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.3) contrast(1.05)}
 @media(max-width:900px){.igrid{grid-template-columns:repeat(2,1fr)}.wgrid{grid-template-columns:1fr}.nkwrap,.cwrap{grid-template-columns:1fr;gap:30px}.nktypes{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.igrid{grid-template-columns:1fr}.nktypes{grid-template-columns:1fr}}
+
+/* works / portfolio */
+.works{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{display:block;position:relative}
+.work .wimg{position:relative;overflow:hidden;border-radius:14px;background:var(--s1);aspect-ratio:4/3}
+.work .wimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--d)}
+.work:hover .wimg img{transform:scale(1.04)}
+.work .wtag{position:absolute;top:12px;left:12px;border-radius:999px;background:var(--red);color:var(--cream);font-size:11px;font-weight:600;padding:6px 13px;letter-spacing:.02em}
+.work .wloc{margin-top:13px;font-size:14px;color:var(--tx2);padding:0 2px}
+@media(max-width:900px){.works{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.works{grid-template-columns:1fr}}
+/* reviews */
+.rev-top{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:22px}
+.rev-score{display:flex;align-items:baseline;gap:12px}
+.rev-score b{font-family:var(--f-head);font-weight:700;font-size:46px;color:var(--cream);line-height:1}
+.rev-score .stars{color:var(--red);font-size:19px;letter-spacing:3px}
+.rev-score span{font-size:14px;color:var(--tx2)}
+.revs{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px 26px;display:flex;flex-direction:column}
+.rev .rstars{color:var(--red);font-size:13px;letter-spacing:2px;margin-bottom:13px}
+.rev .rq{font-size:15px;line-height:1.62;color:var(--tx);flex:1}
+.rev .rfoot{margin-top:20px;display:flex;align-items:center;gap:12px}
+.rev .rav{width:42px;height:42px;border-radius:999px;background:var(--s3);color:var(--cream);display:grid;place-items:center;font-family:var(--f-head);font-weight:600;font-size:17px;flex:0 0 auto}
+.rev .rn{font-weight:600;color:var(--cream);font-size:14.5px}
+.rev .rd{font-size:12.5px;color:var(--tx3)}
+.vrevs{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vrev{aspect-ratio:9/16;max-height:440px;border:1.5px dashed var(--line);border-radius:16px;background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--tx3);text-align:center;padding:24px}
+.vrev .vp{width:54px;height:54px;border-radius:999px;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:20px}
+.vrev b{color:var(--tx2);font-weight:600;font-size:14px}
+.revall{margin-top:34px;display:inline-flex}
+@media(max-width:900px){.revs{grid-template-columns:1fr}.vrevs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.vrevs{grid-template-columns:1fr}}
+/* faq */
+.faqlist{margin-top:48px;border-top:1px solid var(--line)}
+.faqlist details{border-bottom:1px solid var(--line)}
+.faqlist summary{list-style:none;cursor:pointer;padding:26px 44px 26px 0;position:relative;font-family:var(--f-head);font-weight:600;font-size:clamp(18px,2.2vw,22px);color:var(--cream);letter-spacing:-.01em}
+.faqlist summary::-webkit-details-marker{display:none}
+.faqlist summary::after{content:"+";position:absolute;right:6px;top:22px;font-size:28px;font-weight:300;color:var(--red);transition:transform .25s var(--d)}
+.faqlist details[open] summary::after{transform:rotate(45deg)}
+.faqlist .fa{padding:0 44px 28px 0;font-size:15.5px;line-height:1.66;color:var(--tx2);max-width:72ch}
+/* lead form */
+.leadform{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;max-width:580px}
+.leadform input{flex:1 1 190px;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:15px 22px;color:var(--cream);font-family:var(--f-body);font-size:15px}
+.leadform input::placeholder{color:var(--tx3)}
+.leadform input:focus{outline:none;border-color:var(--red)}
+.leadform button{flex:0 0 auto;padding:15px 26px;border-radius:999px}
+.leadform .fnote2{flex:1 1 100%;font-size:12px;color:var(--tx3);margin-top:2px;line-height:1.5}
 </style>
 
 <!-- ИПОТЕКА -->
@@ -633,6 +727,36 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   </div>
 </div></section>
 
+<!-- FAQ -->
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker" data-anim>Частые вопросы</div>
+    <h2 data-anim>Отвечаем на то,<br>что обычно тревожит</h2>
+  </div>
+  <div class="faqlist" data-anim>
+    <details><summary>А вдруг смета вырастет в процессе стройки?</summary><div class="fa">Итоговую цену фиксируем в договоре до начала работ &mdash; и она не меняется. Доплата возможна только если вы сами меняете проект или комплектацию. В смете расписана каждая строка: что входит, а что нет &mdash; никаких сюрпризов в конце.</div></details>
+    <details><summary>Как устроена оплата? Не придётся платить всё вперёд?</summary><div class="fa">Оплата поэтапно &mdash; за уже принятый этап, а не авансом за весь дом. Так ваши деньги защищены: вы платите за сделанную и проверенную работу, а не за обещание.</div></details>
+    <details><summary>Что с гарантией и кто отвечает за брак?</summary><div class="fa">5 лет гарантии на дом, зафиксировано в договоре по каждому объекту. Строим своими бригадами (не субподряд) и ведём фотоотчёт по каждому этапу. Если в гарантийный срок что-то пошло не так &mdash; переделываем за свой счёт.</div></details>
+    <details><summary>Не затянете ли сроки?</summary><div class="fa">Срок прописываем в договоре. Коробку под крышу выводим за 60 дней, дом под ключ &mdash; за один сезон. Строим круглый год своими бригадами, поэтому не зависим от чужого графика и погоды.</div></details>
+    <details><summary>Можно построить в ипотеку, если нет участка?</summary><div class="fa">Да. Аккредитованы в крупных банках, работаем с семейной ипотекой, маткапиталом и ставкой для IT. Нет участка &mdash; можем купить землю за свой счёт и построить дом в ипотеку. Поможем собрать документы и получить одобрение.</div></details>
+    <details><summary>Из чего строите и почему вам можно доверять?</summary><div class="fa">Газоблок D500, кирпич или каркас &mdash; на выбор. Окна WHS, утепление, инженерия по проекту. 10 лет на рынке, больше 100 построенных домов в Твери, области и Подмосковье, собственная проектная студия и бригады в штате.</div></details>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final"><div class="wrap">
+  <div class="kicker" data-anim>Свой Дом</div>
+  <h2 data-anim>Начнём с вашего<br><span class="it">участка</span></h2>
+  <p class="lead" data-anim>Посчитайте дом за 2 минуты или оставьте телефон &mdash; пришлём смету и ответим в удобном вам канале. Названивать и дожимать не будем.</p>
+  <form class="leadform" id="leadform" data-src="главная · финальный блок" data-anim>
+    <input type="text" name="name" placeholder="Как вас зовут" autocomplete="name" required>
+    <input type="tel" name="phone" placeholder="Телефон или @telegram" autocomplete="tel" required>
+    <button type="submit" class="cta cta-red">Оставить заявку <span class="ar">&rarr;</span></button>
+    <div class="fnote2">Нажимая кнопку, вы соглашаетесь на обработку данных. Заявка уйдёт нам в WhatsApp &mdash; без звонков.</div>
+  </form>
+  <div style="margin-top:22px" data-anim><a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=final" class="cta cta-line">Или рассчитать смету онлайн <span class="ar">&rarr;</span></a></div>
+</div></section>
+
 <!-- КОНТАКТЫ -->
 <section class="sec" id="contacts"><div class="wrap">
   <div class="sec-head">
@@ -645,7 +769,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><div class="cl-k">Телефон</div><div class="cl-v"><a href="tel:+79322105258">+7 932 210-52-58</a></div><div class="cmsg"><a href="https://wa.me/79322105258" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/svoidom69" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/dostupniy_dom_tver" target="_blank" rel="noopener">ВКонтакте</a></div></div></div>
       <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><div><div class="cl-k">Офис</div><div class="cl-v">г. Тверь, ул. Склизкова, 44, офис 35</div></div></div>
       <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 7v5l3.5 2"/></svg></span><div><div class="cl-k">Режим работы</div><div class="cl-v">Пн–Пт 8:30–17:30 · Сб, Вс по договорённости</div></div></div>
-      <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><div class="cl-k">Реквизиты</div><div class="cl-v">СК «Свой Дом» · ИНН 6952318687</div></div></div>
+      <div class="cline"><span class="ci"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><div class="cl-k">Реквизиты</div><div class="cl-v">ООО «Свой Дом» · ИНН 6952318687 · ОГРН 1206900002803</div></div></div>
     </div>
     <div class="cmap" data-anim>
       <iframe src="https://yandex.ru/map-widget/v1/?text=Тверь%2C%20улица%20Склизкова%2C%2044&z=16" loading="lazy" title="Офис Свой Дом на карте — Тверь, ул. Склизкова, 44" allowfullscreen></iframe>
@@ -653,13 +777,6 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   </div>
 </div></section>
 
-<!-- FINAL -->
-<section class="final"><div class="wrap">
-  <div class="kicker" data-anim>Свой Дом</div>
-  <h2 data-anim>Начнём с вашего<br><span class="it">участка</span></h2>
-  <p class="lead" data-anim>Рассчитайте дом онлайн или оставьте заявку — перезвоним, обсудим участок и бюджет.</p>
-  <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=final" class="cta cta-red" data-anim data-mag>Рассчитать свой дом <span class="ar">→</span></a>
-</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -669,10 +786,10 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
       <p class="fnote">Строим частные дома в Твери, Тверской области и Подмосковье. 10 лет на рынке, больше 100 построенных домов.</p>
     </div>
     <div><h4>Навигация</h4><a href="#projects">Проекты</a><a href="#how">Как строим</a><a href="https://krik-max.github.io/svoi-dom-kalkulyator/">Смета онлайн</a><a href="blog/">Блог</a></div>
-    <div><h4>Разделы</h4><a href="#ipoteka">Ипотека</a><a href="#nikola">КП «Новая Никола»</a><a href="#contacts">Контакты</a></div>
+    <div><h4>Разделы</h4><a href="#raboti">Наши работы</a><a href="#otzivy">Отзывы</a><a href="#ipoteka">Ипотека</a><a href="#nikola">КП «Новая Никола»</a><a href="#contacts">Контакты</a></div>
     <div><h4>Связаться</h4><a href="tel:+79322105258">+7 932 210-52-58</a><a href="https://t.me/svoidom69" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79322105258" target="_blank" rel="noopener">WhatsApp</a><a href="https://vk.com/dostupniy_dom_tver" target="_blank" rel="noopener">ВКонтакте</a></div>
   </div>
-  <div class="fbot"><span>© 2026 Свой Дом · Тверь · Москва и область</span><span>Цены предварительные, уточняются по проекту</span></div>
+  <div class="fbot"><span>© 2026 Свой Дом · Тверь · Москва и область</span><span>Цены «от» — ориентир для расчёта; итог фиксируем в договоре</span></div>
 </div></footer>
 
 <script>
@@ -683,42 +800,6 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
-/* ---------- AURORA shader (vanilla WebGL, с фолбэком) ---------- */
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var cv=document.getElementById('aurora');
-  if(reduce||!cv){if(cv)cv.style.display='none';return;}
-  var gl=cv.getContext('webgl')||cv.getContext('experimental-webgl');
-  if(!gl){cv.style.display='none';return;}
-  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var fs='precision highp float;uniform vec2 r;uniform float t;'+
-    'float h(vec2 x){return fract(sin(dot(x,vec2(41.3,289.1)))*43758.5453);}'+
-    'float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);'+
-    'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
-    'float fbm(vec2 x){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(x);x*=2.03;a*=.5;}return v;}'+
-    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv;q.x*=r.x/r.y;'+
-    'float f=fbm(q*2.3+vec2(t*.03,t*.015));'+
-    'f=fbm(q*2.0+f*1.4+vec2(-t*.02,t*.025));'+
-    'float g=smoothstep(.2,1.0,f);'+
-    'vec3 base=vec3(.09,.098,.11);'+
-    'vec3 red=vec3(.82,.23,.12);'+
-    'vec3 col=base+red*g*.26*(1.0-uv.y*.5);'+
-    'col+=red*pow(g,3.0)*.12;'+
-    'gl_FragColor=vec4(col,1.0);}';
-  function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
-  var dpr=Math.min(window.devicePixelRatio||1,1.4);
-  function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);}
-  size();addEventListener('resize',size);
-  var vis=true;document.addEventListener('visibilitychange',function(){vis=!document.hidden;});
-  var t0=performance.now();
-  function loop(now){if(vis){gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);}requestAnimationFrame(loop);}
-  requestAnimationFrame(loop);
-})();
-
 /* ---------- nav / menu / motion / cursor ---------- */
 (function(){
   var hdr=document.getElementById('hdr');
@@ -729,35 +810,26 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
   document.getElementById('mclose').onclick=function(){mm.classList.remove('on');};
   Array.prototype.forEach.call(mm.querySelectorAll('a'),function(a){a.onclick=function(){mm.classList.remove('on');};});
 
-  var fine=matchMedia('(pointer:fine)').matches;
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* custom cursor + magnetic (desktop) */
-  if(fine){
-    var cur=document.getElementById('cursor');var cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
-    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;});
-    (function raf(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';requestAnimationFrame(raf);})();
-    document.querySelectorAll('a,button,[data-mag]').forEach(function(el){
-      el.addEventListener('mouseenter',function(){cur.classList.add('grow');});
-      el.addEventListener('mouseleave',function(){cur.classList.remove('grow');});
-    });
-    document.querySelectorAll('[data-mag]').forEach(function(el){
-      el.addEventListener('mousemove',function(e){var b=el.getBoundingClientRect();var mx=e.clientX-(b.left+b.width/2),my=e.clientY-(b.top+b.height/2);el.style.transform='translate('+mx*.18+'px,'+my*.28+'px)';});
-      el.addEventListener('mouseleave',function(){el.style.transform='';});
-    });
-  }else{var c=document.getElementById('cursor');if(c)c.style.display='none';}
 
   if(reduce||!window.gsap)return;
   if(window.Lenis){var lenis=new Lenis({lerp:.09});function lr(t){lenis.raf(t);requestAnimationFrame(lr);}requestAnimationFrame(lr);if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update);}
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray('[data-anim]').forEach(function(el){gsap.from(el,{autoAlpha:0,y:26,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
-  gsap.utils.toArray('.hero-r img,.step .st-img img,.proj .pimg img').forEach(function(img,i){gsap.from(img,{clipPath:(i%2?'inset(0 0 100% 0)':'inset(0 100% 0 0)'),duration:1.1,ease:'power4.out',scrollTrigger:{trigger:img,start:'top 92%'}});});
-  gsap.utils.toArray('.bigstat .v').forEach(function(v){var end=parseInt(v.textContent,10);if(isNaN(end))return;var o={n:0};gsap.to(o,{n:end,duration:1.4,ease:'power2.out',snap:{n:1},scrollTrigger:{trigger:v,start:'top 90%'},onUpdate:function(){v.textContent=Math.round(o.n);}});});
+  gsap.utils.toArray('.hero-r img,.step .st-img img,.proj .pimg img,.work .wimg img').forEach(function(img,i){gsap.from(img,{clipPath:(i%2?'inset(0 0 100% 0)':'inset(0 100% 0 0)'),duration:1.1,ease:'power4.out',scrollTrigger:{trigger:img,start:'top 92%'}});});
 })();
 </script>
 <script>
-/* ротатор региона в заголовке */
-(function(){var w=['Твери','Подмосковье'],i=0,el=document.querySelector('.geo-rotator .geo-word');if(!el)return;var r=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(function(){i=(i+1)%w.length;if(r){el.textContent=w[i];return;}el.classList.add('out');el.addEventListener('animationend',function s(){el.removeEventListener('animationend',s);el.textContent=w[i];el.classList.remove('out');},{once:true});},2600);})();
+/* лид-форма → WhatsApp с источником заявки */
+(function(){var f=document.getElementById('leadform');if(!f)return;
+ f.addEventListener('submit',function(e){e.preventDefault();
+  var n=(f.elements['name'].value||'').trim(),p=(f.elements['phone'].value||'').trim();
+  if(!n||!p)return;
+  var src=f.getAttribute('data-src')||'сайт';
+  var t='Заявка с сайта ('+src+').%0A%0AИмя: '+encodeURIComponent(n)+'%0AКонтакт: '+encodeURIComponent(p)+'%0AСтраница: '+encodeURIComponent(location.href);
+  window.open('https://wa.me/79322105258?text='+t,'_blank');
+ });
+})();
 </script>
 </body>
 </html>
