@@ -342,7 +342,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
 <section class="hero">
   <div class="hero-l">
     <div class="kicker" data-anim>Частные дома · Тверь и область</div>
-    <h1 data-anim>Построим дом<br>в&nbsp;Твери и&nbsp;Подмосковье<br><span class="it">за один сезон</span></h1>
+    <h1 data-anim>Построим дом<br>в&nbsp;<span class="geo-rotator" aria-label="Твери и Подмосковье"><span class="geo-word">Твери</span></span>&nbsp;за<br><span class="it">один сезон</span></h1>
     <p class="lead" data-anim>Смета зафиксирована в договоре, коробка под крышу за 60 дней, гарантия 5 лет. Посчитайте стоимость своего дома онлайн за 2 минуты — сами, без звонков и обязательств. Захотите обсудить — напишете первыми.</p>
     <div class="hero-cta" data-anim>
       <a href="https://krik-max.github.io/svoi-dom-kalkulyator/?src=hero" class="cta cta-red" data-mag>Рассчитать стоимость <span class="ar">→</span></a>
@@ -845,6 +845,7 @@ footer{background:var(--s1);border-top:1px solid var(--line-soft);padding:70px 0
  if(p)p.addEventListener('click',function(){row.scrollBy({left:-step(),behavior:'smooth'});});
  if(n)n.addEventListener('click',function(){row.scrollBy({left:step(),behavior:'smooth'});});
 })();
+(function(){var w=['Твери','Подмосковье'],i=0,el=document.querySelector('.geo-rotator .geo-word');if(!el)return;var r=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(function(){i=(i+1)%w.length;if(r){el.textContent=w[i];return;}el.classList.add('out');el.addEventListener('animationend',function s(){el.removeEventListener('animationend',s);el.textContent=w[i];el.classList.remove('out');},{once:true});},2600);})();
 </script>
 </body>
 </html>
